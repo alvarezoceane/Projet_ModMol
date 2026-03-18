@@ -1,39 +1,77 @@
 # Projet_ModMol
 
-# Objectif du projet : 
-L'objectif de ce module est de se familiariser et de maitriser l'enchaînement de
-procédés conduisant à l'obtention d'un complexe moléculaire optimal. Parmi les complexes possibles
-(protéine/protéine, protéine/ADN, protéine/ligand…) nous avons focalisé nos efforts sur le cas d'un
-complexe protéine/ligand, puisqu'il est le plus étudié et le plus maitrisé.
-Concrètement, pour réaliser un projet, il faudra :   
+# Introduction: 
 
-► choisir un complexe moléculaire dans la base de données PDB
-Faites la sélection du système en fonction du domaine qui vous intéresse. Toutefois, évitez les
-systèmes très grands (le temps de calcul sera trop long). Aussi, choisissez un ligand raisonnable
-(pas de ligands peptidiques, trop complexes, ni des ligands trop simples, composés de seulement
-quelques atomes).   
+Dans ce projet, nous nous intéressons à un complexe protéine/ligand issu de la *Protein Data Bank*, en l’occurrence la structure 3LS4, qui met en jeu un anticorps et le **Δ⁹-tétrahydrocannabinol (THC)**, principale molécule psychoactive du **cannabis**. Dans ce système, **la protéine est un fragment d’anticorps de type Fab**, tandis que le **ligand correspond au THC,** identifié dans la structure sous forme d’une petite molécule organique hydrophobe. Ce choix est pertinent car il s’agit d’un complexe de taille raisonnable, bien résolu expérimentalement, et représentatif des interactions protéine/petite molécule couramment étudiées en modélisation moléculaire.
 
-► faire le docking du ligand
-Il s'agit, bien évidemment, du docking aveugle (rigide), éventuellement suivi par le docking
-flexible.   
+# Objectif principal : 
 
-► simuler la dynamique moléculaire (DM) sur le complexe issu du docking
-Essayez d'obtenir une trajectoire de plusieurs ns. Il n'y aura pas de pénalisation pour les
-trajectoires moins longues, mais la qualité de résultats sera douteuse.   
+L’objectif principal du projet est de reproduire et d’analyser la formation d’un complexe moléculaire optimal entre cette protéine et son ligand. Dans un premier temps, le complexe est sélectionné depuis la base PDB, puis préparé pour les calculs (nettoyage de la structure, ajout des hydrogènes, préparation du ligand). Le ligand étudié est donc le THC, tandis que la protéine joue le rôle de récepteur.
 
-► analyser les résultats de la DM   
+# Les différentes étapes du projet : 
 
+## a) Docking moléculaire :
 
-Il faudra faire l'extraction de maximum de données qui témoignent de la stabilité du complexe et illustrer
-ces résultats par des graphes pertinents.
+La première étape pratique consiste à réaliser un docking moléculaire. Un docking aveugle (rigide) sera effectué afin de prédire les sites de liaison possibles du THC sur l’anticorps, sans imposer a priori la position expérimentale. Cette étape permet d’évaluer si les méthodes de docking sont capables de retrouver la poche de liaison observée dans la structure cristallographique. Un docking flexible pourra ensuite être envisagé pour affiner les interactions et tenir compte de la flexibilité du ligand, voire de certains résidus de la protéine.
 
-# Evaluation
-Les étudiants vont travailler selon leur choix : seuls ou en équipes, formés de plusieurs personnes. A
-la fin du travail ils doivent rendre un rapport de leur activité à l'enseignant. La note finale sera unique
-pour chaque rapport (tous les membres d'un groupe auront la même note). Le rapport
-(préférablement en format PDF, mais d'autres formats seront aussi acceptés) doit contenir :
-- l'introduction au sujet de l'étude
-- la description et justification des méthodes employées
-- les détails des procédés
-- l'analyse de résultats et conclusions d'étude
-Le rapport ne doit pas dépasser une vingtaine de pages et doit être rendu avant la fin du semestre.
+## b) Simulation de dynamique moléculaire : 
+
+Une fois une conformation plausible du complexe obtenue, une simulation de dynamique moléculaire (DM) sera réalisée. Cette étape consiste à simuler l’évolution du système au cours du temps (sur plusieurs nanosecondes) afin d’observer le comportement du complexe dans un environnement plus réaliste (solvant, température). La dynamique moléculaire permet notamment d’évaluer la stabilité de la liaison entre le THC et l’anticorps, ainsi que les ajustements structuraux éventuels de la protéine.
+
+## c) Analyse des résultats de la simulation :
+
+Enfin, les résultats de la simulation seront analysés en détail. Plusieurs indicateurs pourront être étudiés, tels que la stabilité structurale (RMSD), la flexibilité des résidus (RMSF), le nombre de liaisons hydrogène, ou encore les interactions hydrophobes entre le ligand et la protéine. Ces analyses seront présentées sous forme de graphes et permettront de conclure sur la stabilité et la pertinence du complexe obtenu.
+
+# Résumé : 
+Ainsi, ce projet permet de suivre l’ensemble des étapes classiques de la modélisation moléculaire d’un complexe protéine/ligand, depuis la sélection d’une structure expérimentale jusqu’à l’analyse dynamique du système. L’étude du complexe entre l’anticorps et le THC constitue un modèle intéressant pour comprendre les mécanismes de reconnaissance moléculaire et les interactions non covalentes impliquées dans la formation de complexes stables.
+
+# Compétences acquisent :
+
+- Maitrise d'enchaînement de procédés conduisant à l'obtention d'un complexe moléculaire optimal.
+- Utilisation de bases de données structurales : Protein Data Bank
+- Réalisation de docking moléculaire
+- Compréhension et étude des interactions ligand-protéine
+- Traitement et visualisation des données
+- Rédaction d'un rapport
+- Travail en équipe
+- Organisation du projet
+
+# Logiciels utilisés : 
+
+## Logiciels pour la visualisation et préparation des structures : 
+<ins>Py</ins> 
+- PyMOL:
+- Visualisation 3D, nettoyage de la structure, extraction du ligand
+
+UCSF Chimera / ChimeraX
+→ Préparation des fichiers, ajout d’hydrogènes, analyse structurale
+
+Docking moléculaire
+
+AutoDock Vina
+→ Docking rigide et flexible, prédiction des poses du ligand
+
+AutoDock Tools
+→ Préparation des fichiers (récepteur + ligand)
+
+Dynamique moléculaire (DM)
+
+GROMACS
+→ Simulation de dynamique moléculaire, calcul des trajectoires
+
+(optionnel) AMBER ou NAMD
+
+Analyse des résultats
+
+VMD
+→ Visualisation des trajectoires, analyse des interactions
+
+Outils intégrés de GROMACS
+→ RMSD, RMSF, liaisons hydrogène
+
+Traitement de données et graphes
+
+Grace / Origin
+
+Python (avec matplotlib, numpy…)
+
