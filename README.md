@@ -23,6 +23,7 @@ Une fois une conformation plausible du complexe obtenue, une simulation de dynam
 Enfin, les résultats de la simulation seront analysés en détail. Plusieurs indicateurs pourront être étudiés, tels que la stabilité structurale (RMSD), la flexibilité des résidus (RMSF), le nombre de liaisons hydrogène, ou encore les interactions hydrophobes entre le ligand et la protéine. Ces analyses seront présentées sous forme de graphes et permettront de conclure sur la stabilité et la pertinence du complexe obtenu.
 
 # Résumé : 
+
 Ainsi, ce projet permet de suivre l’ensemble des étapes classiques de la modélisation moléculaire d’un complexe protéine/ligand, depuis la sélection d’une structure expérimentale jusqu’à l’analyse dynamique du système. L’étude du complexe entre l’anticorps et le THC constitue un modèle intéressant pour comprendre les mécanismes de reconnaissance moléculaire et les interactions non covalentes impliquées dans la formation de complexes stables.
 
 # Compétences acquisent :
@@ -38,40 +39,22 @@ Ainsi, ce projet permet de suivre l’ensemble des étapes classiques de la mod�
 
 # Logiciels utilisés : 
 
-## Logiciels pour la visualisation et préparation des structures : 
-<ins>Py</ins> 
-- PyMOL:
-- Visualisation 3D, nettoyage de la structure, extraction du ligand
+<ins>Logiciels pour la visualisation et préparation des structures </ins> :
 
-UCSF Chimera / ChimeraX
-→ Préparation des fichiers, ajout d’hydrogènes, analyse structurale
+- PyMOL: Visualisation 3D, nettoyage de la structure, extraction du ligand
+- UCSF Chimera / ChimeraX : Préparation des fichiers, ajout d’hydrogènes, analyse structurale
+<ins>Logiciels pour la visualisation et préparation des structures </ins>:
 
 Docking moléculaire
 
-AutoDock Vina
-→ Docking rigide et flexible, prédiction des poses du ligand
+- AutoDock Vina : Docking rigide et flexible, prédiction des poses du ligand
+- AutoDock Tools : Préparation des fichiers (récepteur + ligand)
 
-AutoDock Tools
-→ Préparation des fichiers (récepteur + ligand)
+<ins>Dynamique moléculaire (DM)</ins> :
 
-Dynamique moléculaire (DM)
+- GROMACS : Simulation de dynamique moléculaire, calcul des trajectoires
 
-GROMACS
-→ Simulation de dynamique moléculaire, calcul des trajectoires
 
-(optionnel) AMBER ou NAMD
-
-Analyse des résultats
-
-VMD
-→ Visualisation des trajectoires, analyse des interactions
-
-Outils intégrés de GROMACS
-→ RMSD, RMSF, liaisons hydrogène
-
-Traitement de données et graphes
-
-Grace / Origin
-
-Python (avec matplotlib, numpy…)
+<ins>Traitement de données et graphes : </ins> 
+- Python (avec matplotlib, numpy…)
 
