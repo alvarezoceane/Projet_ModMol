@@ -7,4 +7,4 @@
 
 **Résumé du 18/03/26**:    
 
-Pymol et VMD ont été utilisé pour cette partie, afin d'extraire la protéine et le ligand du fichier initial du complexe moléculaire et de les placer dans 2 fichiers différents (ligand.pdb et protein.pdb) au format pdb.
+Pymol et VMD ont été utilisé pour cette partie, afin d'extraire la protéine et le ligand du fichier initial du complexe moléculaire (3LS4.pdb) et de les placer dans 2 fichiers différents (ligand.pdb et protein.pdb) au format pdb.
