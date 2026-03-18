@@ -45,7 +45,7 @@ Ainsi, ce projet permet de suivre l’ensemble des étapes classiques de la mod�
 - UCSF Chimera / ChimeraX : Préparation des fichiers, ajout d’hydrogènes, analyse structurale
 <ins>Logiciels pour la visualisation et préparation des structures </ins>:
 
-Docking moléculaire
+<ins>Docking moléculaire</ins> :
 
 - AutoDock Vina : Docking rigide et flexible, prédiction des poses du ligand
 - AutoDock Tools : Préparation des fichiers (récepteur + ligand)
