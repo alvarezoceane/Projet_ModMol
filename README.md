@@ -14,7 +14,7 @@ L’objectif principal du projet est de reproduire et d’analyser la formation 
 
 La première étape pratique consiste à réaliser un docking moléculaire. Un docking aveugle (rigide) sera effectué afin de prédire les sites de liaison possibles du THC sur l’anticorps, sans imposer a priori la position expérimentale. Cette étape permet d’évaluer si les méthodes de docking sont capables de retrouver la poche de liaison observée dans la structure cristallographique. Un docking flexible pourra ensuite être envisagé pour affiner les interactions et tenir compte de la flexibilité du ligand, voire de certains résidus de la protéine.   
 
-Pymol et VMD ont été utilisé pour cette partie, afin d'extraire la protéine et le ligand du fichier initial du complexe moléculaire et de les placer dans 2 fichiers différents au format pdb.
+Pymol et VMD ont été utilisé pour cette partie, afin d'extraire la protéine et le ligand du fichier initial du complexe moléculaire (3LS4.pdb) et de les placer dans 2 fichiers différents (ligand.pdb et protein.pdb) au format pdb.
 
 ## b) Simulation de dynamique moléculaire : 
 
