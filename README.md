@@ -12,7 +12,9 @@ L’objectif principal du projet est de reproduire et d’analyser la formation 
 
 ## a) Docking moléculaire :
 
-La première étape pratique consiste à réaliser un docking moléculaire. Un docking aveugle (rigide) sera effectué afin de prédire les sites de liaison possibles du THC sur l’anticorps, sans imposer a priori la position expérimentale. Cette étape permet d’évaluer si les méthodes de docking sont capables de retrouver la poche de liaison observée dans la structure cristallographique. Un docking flexible pourra ensuite être envisagé pour affiner les interactions et tenir compte de la flexibilité du ligand, voire de certains résidus de la protéine.
+La première étape pratique consiste à réaliser un docking moléculaire. Un docking aveugle (rigide) sera effectué afin de prédire les sites de liaison possibles du THC sur l’anticorps, sans imposer a priori la position expérimentale. Cette étape permet d’évaluer si les méthodes de docking sont capables de retrouver la poche de liaison observée dans la structure cristallographique. Un docking flexible pourra ensuite être envisagé pour affiner les interactions et tenir compte de la flexibilité du ligand, voire de certains résidus de la protéine.   
+
+Pymol et VMD ont été utilisé pour cette partie, afin d'extraire la protéine et le ligand du fichier initial du complexe moléculaire et de les placer dans 2 fichiers différents au format pdb.
 
 ## b) Simulation de dynamique moléculaire : 
 
@@ -42,8 +44,11 @@ Ainsi, ce projet permet de suivre l’ensemble des étapes classiques de la mod�
 <ins>Logiciels pour la visualisation et préparation des structures </ins> :
 
 - PyMOL: Visualisation 3D, nettoyage de la structure, extraction du ligand
-- UCSF Chimera / ChimeraX : Préparation des fichiers, ajout d’hydrogènes, analyse structurale
-<ins>Logiciels pour la visualisation et préparation des structures </ins>:
+
+- VMD : Visualisation 3D, extraction du ligand et séparation de la protéine et du ligand du complexe pour créer 2 fichiers pdb (1 pour le ligand et l'autre pour la protéine)   
+
+<ins>Logiciels pour la visualisation et préparation des structures </ins>:   
+
 
 <ins>Docking moléculaire</ins> :
 
