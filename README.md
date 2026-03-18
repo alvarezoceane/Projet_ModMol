@@ -5,19 +5,24 @@ L'objectif de ce module est de se familiariser et de maitriser l'enchaînement d
 procédés conduisant à l'obtention d'un complexe moléculaire optimal. Parmi les complexes possibles
 (protéine/protéine, protéine/ADN, protéine/ligand…) nous avons focalisé nos efforts sur le cas d'un
 complexe protéine/ligand, puisqu'il est le plus étudié et le plus maitrisé.
-Concrètement, pour réaliser un projet, il faudra :
+Concrètement, pour réaliser un projet, il faudra :   
+
 ► choisir un complexe moléculaire dans la base de données PDB
 Faites la sélection du système en fonction du domaine qui vous intéresse. Toutefois, évitez les
 systèmes très grands (le temps de calcul sera trop long). Aussi, choisissez un ligand raisonnable
 (pas de ligands peptidiques, trop complexes, ni des ligands trop simples, composés de seulement
-quelques atomes).
+quelques atomes).   
+
 ► faire le docking du ligand
 Il s'agit, bien évidemment, du docking aveugle (rigide), éventuellement suivi par le docking
-flexible.
+flexible.   
+
 ► simuler la dynamique moléculaire (DM) sur le complexe issu du docking
 Essayez d'obtenir une trajectoire de plusieurs ns. Il n'y aura pas de pénalisation pour les
-trajectoires moins longues, mais la qualité de résultats sera douteuse.
-► analyser les résultats de la DM
+trajectoires moins longues, mais la qualité de résultats sera douteuse.   
+
+► analyser les résultats de la DM   
+
 
 Il faudra faire l'extraction de maximum de données qui témoignent de la stabilité du complexe et illustrer
 ces résultats par des graphes pertinents.
