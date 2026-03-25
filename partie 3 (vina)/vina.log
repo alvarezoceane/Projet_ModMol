@@ -1,0 +1,46 @@
+#################################################################
+# If you used AutoDock Vina in your work, please cite:          #
+#                                                               #
+# O. Trott, A. J. Olson,                                        #
+# AutoDock Vina: improving the speed and accuracy of docking    #
+# with a new scoring function, efficient optimization and       #
+# multithreading, Journal of Computational Chemistry 31 (2010)  #
+# 455-461                                                       #
+#                                                               #
+# DOI 10.1002/jcc.21334                                         #
+#                                                               #
+# Please see http://vina.scripps.edu for more information.      #
+#################################################################
+
+WARNING: The search space volume > 27000 Angstrom^3 (See FAQ)
+Reading input ... done.
+Setting up the scoring function ... done.
+Analyzing the binding site ... done.
+Using random seed: -1401469760
+Performing search ... done.
+Refining results ... done.
+
+mode |   affinity | dist from best mode
+     | (kcal/mol) | rmsd l.b.| rmsd u.b.
+-----+------------+----------+----------
+   1         -0.0      0.000      0.000
+   2         -0.0      6.184      8.251
+   3         -0.0     32.597     35.296
+   4         -0.0     16.448     19.604
+   5         -0.0      9.981     13.366
+   6         -0.0     16.178     18.609
+   7         -0.0      2.727      5.947
+   8         -0.0     37.829     40.366
+   9          0.0     22.243     26.134
+  10          0.0     17.149     19.843
+  11          0.0     22.333     24.972
+  12          0.0     10.363     13.047
+  13          0.0     21.121     22.597
+  14          0.0     23.853     25.668
+  15          0.0     36.165     38.927
+  16          0.0     27.147     30.100
+  17          0.0     25.027     27.541
+  18          0.0     38.579     40.956
+  19          0.0     24.656     27.269
+  20          0.0     15.478     18.256
+Writing output ... done.
