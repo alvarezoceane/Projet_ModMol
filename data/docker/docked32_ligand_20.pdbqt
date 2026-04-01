@@ -1,0 +1,42 @@
+REMARK VINA RESULT:      -6.8     55.531     60.390
+REMARK  4 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_3  and  C17_19 
+REMARK    2  A    between atoms: C17_19  and  C18_20 
+REMARK    3  A    between atoms: C18_20  and  C19_21 
+REMARK    4  A    between atoms: C19_21  and  C20_22 
+ROOT
+ATOM      1  C1  TCI H 220      50.880 -21.427   1.429  1.00 24.56     0.020 A 
+ATOM      2  O1  TCI H 220      53.127 -21.993   1.965  1.00 28.14    -0.336 OA
+ATOM      3  C2  TCI H 220      49.635 -21.011   1.865  1.00 25.02    -0.018 A 
+ATOM      4  O2  TCI H 220      50.226 -20.870   5.472  1.00 30.91    -0.190 OA
+ATOM      5  C3  TCI H 220      49.416 -20.808   3.233  1.00 26.45     0.023 A 
+ATOM      6  C4  TCI H 220      50.479 -21.010   4.149  1.00 26.39     0.129 A 
+ATOM      7  C5  TCI H 220      51.736 -21.385   3.671  1.00 27.37     0.029 A 
+ATOM      8  C6  TCI H 220      51.910 -21.576   2.350  1.00 25.31     0.092 A 
+ATOM      9  C7  TCI H 220      53.016 -21.759   4.494  1.00 27.46     0.050 C 
+ATOM     10  C8  TCI H 220      52.987 -20.828   5.753  1.00 26.62    -0.030 C 
+ATOM     11  C9  TCI H 220      54.145 -20.450   6.420  1.00 30.49    -0.048 C 
+ATOM     12  C10 TCI H 220      55.435 -20.978   5.874  1.00 29.82     0.022 C 
+ATOM     13  C11 TCI H 220      55.352 -22.210   4.972  1.00 31.38     0.007 C 
+ATOM     14  C12 TCI H 220      54.434 -21.745   3.819  1.00 28.77     0.034 C 
+ATOM     15  C13 TCI H 220      54.190 -22.730   2.703  1.00 26.63     0.099 C 
+ATOM     16  C14 TCI H 220      55.410 -22.808   1.792  1.00 28.77     0.030 C 
+ATOM     17  C15 TCI H 220      53.605 -24.099   3.128  1.00 32.40     0.030 C 
+ATOM     18  C16 TCI H 220      54.173 -19.424   7.558  1.00 31.29     0.026 C 
+ENDROOT
+BRANCH   3  19
+ATOM     19  C17 TCI H 220      48.576 -20.755   0.760  1.00 24.78     0.026 C 
+BRANCH  19  20
+ATOM     20  C18 TCI H 220      47.864 -22.020   0.334  1.00 24.11     0.005 C 
+BRANCH  20  21
+ATOM     21  C19 TCI H 220      46.821 -21.675  -0.766  1.00 26.07     0.000 C 
+BRANCH  21  22
+ATOM     22  C20 TCI H 220      47.106 -22.384  -2.090  1.00 24.90     0.000 C 
+ATOM     23  C21BTCI H 220      48.594 -22.512  -2.429  0.43 25.65     0.000 C 
+ATOM     24  C21ATCI H 220      46.377 -21.631  -3.220  0.57 24.34     0.000 C 
+ENDBRANCH  21  22
+ENDBRANCH  20  21
+ENDBRANCH  19  20
+ENDBRANCH   3  19
+TORSDOF 4
