@@ -114,13 +114,9 @@ mais pas idéal
 
 
 Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top".
-Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez ces fichiers. Le fichier
-"gro" contient les coordonnées atomiques de la molécule en format Gromacs. Notez bien que la
-deuxième ligne de ce fichier montre le nombre d'atomes dans la molécule. Le fichier "itp" contient la
-topologie proprement dite. Notez bien que sous l'entête "Name" on voit le nom du ligand ("AT1")
-sous lequel il sera identifié par Gromacs.
-Nous sommes maintenant prêts à travailler avec le logiciel Gromacs. Les commandes commencent
-toujours par "gmx", suivi par le nom de l'opération à réaliser, et par les options. Elles seront détaillées
-ci-dessous.
-NOTE : dans les versions plus récentes de Gromacs c'est le programme "gmx_mpi" qui remplace
-"gmx". Mais la description des options ci-dessous reste intacte.
+
+Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez ces fichiers. Le fichier "gro" contient les coordonnées atomiques de la molécule en format Gromacs. Notez bien que la deuxième ligne de ce fichier montre le nombre d'atomes dans la molécule. Le fichier "itp" contient la topologie proprement dite. Notez bien que sous l'entête "Name" on voit le nom du ligand ("AT1") sous lequel il sera identifié par Gromacs.
+
+Nous sommes maintenant prêts à travailler avec le logiciel Gromacs. Les commandes commencent toujours par "gmx", suivi par le nom de l'opération à réaliser, et par les options. Elles seront détaillées ci-dessous.
+
+*NOTE* : dans les versions plus récentes de Gromacs c'est le programme "gmx_mpi" qui remplace "gmx". Mais la description des options ci-dessous reste intacte.
