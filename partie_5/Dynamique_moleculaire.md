@@ -51,5 +51,37 @@ moléculaire. Essentiellement, il faut éditer le fichier PDB initial du récept
 
 ► Vérifiez s'il y a des résidus manquants ("gaps") dans la séquence primaire. Ce n'était pas critique
 pour le docking, mais n'est pas acceptable dans la simulation DM. Cherchez les mots-clés "MISSING
-RESIDUES" dans les commentaires du fichier PDB téléchargé du site RCSB. Dans notre cas (fichier
-1n0t.pdb) on trouve parmi les remarques la séquence suivante :
+RESIDUES" dans les commentaires du fichier PDB téléchargé du site RCSB.
+
+Ici en cherchant "MISSING RESIDUE" dans le fichier "docked.pdbqt" pas de résultats
+
+► Cherchez les résidus avec les chaines latérales qui apparaissent avec deux ou plusieurs
+emplacements alternatifs. On l'a déjà mentionné auparavant (voir page 4) ; il faudra les enlever tous
+sauf un, sinon on n'aura les atomes en double et le programme ne l'apprécie pas. Le choix peut être
+dicté par le taux d'occupation, donné dans le fichier PDB. Sélectionnez l'emplacement avec le taux
+d'occupation le plus élevé et enlevez les autres.
+
+- *NOTE* : il faut "nettoyer" le fichier du récepteur en s'assurant qu'il n'y pas des atomes en double (ce
+qui peut arriver si une chaine latérale est mobile et occupe plus qu'une position). Ici, on a ce problème
+avec Ser164 (ASER, BSER). Choisissez un seul jeu d'atomes (A ou B) et enlevez le reste.
+
+Comment faire? --> regarder la partie section REMARK du pdb initial et voir si il y est mentionné des atomes en doubles --> ici ne semble pas etre le cas
+
+► Vérifiez l'existence de ponts disulfures dans le récepteur. Ils stabilisent la structure et leur absence
+pendant la simulation peut conduire à une certaine instabilité structurale. On peut le faire facilement
+avec Pymol :
+
+![nombre de ponts dissulfures : ](image.png)
+
+on retrouve 5 ponts dissulfures dans notre protéine entre
+
+![cf.](image-1.png)
+
+![cf.](image-2.png)
+
+
+- Cys 215 - Cys 219
+- Cys 135 - Cys 195
+- Cys 144 - Cys 199
+- Cys 95 - Cys 22
+- Cys 23 - Cys 89
