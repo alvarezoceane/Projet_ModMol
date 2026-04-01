@@ -85,3 +85,35 @@ on retrouve 5 ponts dissulfures dans notre protéine entre
 - Cys 144 - Cys 199
 - Cys 95 - Cys 22
 - Cys 23 - Cys 89
+
+<br>
+
+# Préparation du ligand
+
+Les logiciels de la modélisation moléculaire, comme Gromacs, NAMD, CHARMM, Amber, etc. viennent avec les bibliothèques des topologies créées pour les molécules fréquemment modélisées, comme les protéines, les acides nucléiques, les lipides ou les sucres. Mais les petites molécules organiques, auxquelles appartient notre ligand, n'y sont pas inclues. Par conséquent, il faut créer eurs topologies par nos soins. Par topologie on comprend la description complète de la molécule, c'est-à-dire les coordonnées atomiques, les types d'atomes, leurs charges partielles, les constantes de force pour toutes types d'interactions, etc. Ce n'est pas une tâche triviale et c'est pour cette raison que beaucoup de logiciels de ce type possèdent les outils qui servent à la création des topologies moléculaires. Malheureusement, Gromacs n'en n'est pas équipé. Par conséquent, il faut aller chercher des outils tiers pour trouver une solution à ce problème.
+
+Il y a plusieurs serveurs Web qui fournissent les topologies des ligands. Mais il faut faire attention parce que les sorties sont adaptées aux champs de force spécifiques. Par exemple, CHARMM-GUI (https://www.charmm-gui.org), CGenFF (https://mackerell.umaryland.edu/~kenno/cgenff) et SwissParam (http://swissparam.ch) génèrent les paramètres pour le champ de force CHARMM,
+tandis que LigParGen (http://zarbi.chem.yale.edu/ligpargen) génère les paramètres pour le champ de force OPLS-AA. Ici, nous allons nous servir du site LigParGen, qui est le plus facile à utiliser.
+
+NOTE : le site SwissParam est aussi facile à utiliser, mais il a besoin du fichier MOL2 à l'entrée, au lieu de PDB. On peut le générer avec obabel à partir du fichier PDB (par exempe avec la commande :
+
+
+"obabel –ipdb ligand.pdb –omol2 –O ligand.mol2"). Dans les résultats il manque le fichier GRO (voir ci-dessous) mais on peut le générer avec obabel à partir du fichier PDB fourni dans l'archive ZIP avec les résultats (exemple : "obabel –ipdb ligand.pdb –ogro –O ligand.gro").
+
+Pour commencer le travail, il faut revenir à la structure corrigée du ligand (voir la page 11). Il y a une
+charge positive sur NH3+ et deux charges négatives des groupes COO- et PO3H-, d'où la charge totale
+de la molécule -1. Connectez-vous au site LigParGen et sélectionnez le fichier avec cette structure
+dans le champ d'entrée. Puis, spécifiez la charge de la molécule (-1). Cliquez sur "Submit Molecule"
+et attendez la fin du calcul.
+Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix
+va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top".
+Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez ces fichiers. Le fichier
+"gro" contient les coordonnées atomiques de la molécule en format Gromacs. Notez bien que la
+deuxième ligne de ce fichier montre le nombre d'atomes dans la molécule. Le fichier "itp" contient la
+topologie proprement dite. Notez bien que sous l'entête "Name" on voit le nom du ligand ("AT1")
+sous lequel il sera identifié par Gromacs.
+Nous sommes maintenant prêts à travailler avec le logiciel Gromacs. Les commandes commencent
+toujours par "gmx", suivi par le nom de l'opération à réaliser, et par les options. Elles seront détaillées
+ci-dessous.
+NOTE : dans les versions plus récentes de Gromacs c'est le programme "gmx_mpi" qui remplace
+"gmx". Mais la description des options ci-dessous reste intacte.
