@@ -100,13 +100,13 @@ NOTE : le site SwissParam est aussi facile à utiliser, mais il a besoin du fich
 
 "obabel –ipdb ligand.pdb –omol2 –O ligand.mol2"). Dans les résultats il manque le fichier GRO (voir ci-dessous) mais on peut le générer avec obabel à partir du fichier PDB fourni dans l'archive ZIP avec les résultats (exemple : "obabel –ipdb ligand.pdb –ogro –O ligand.gro").
 
-Pour commencer le travail, il faut revenir à la structure corrigée du ligand (voir la page 11). Il y a une
-charge positive sur NH3+ et deux charges négatives des groupes COO- et PO3H-, d'où la charge totale
-de la molécule -1. Connectez-vous au site LigParGen et sélectionnez le fichier avec cette structure
-dans le champ d'entrée. Puis, spécifiez la charge de la molécule (-1). Cliquez sur "Submit Molecule"
-et attendez la fin du calcul.
-Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix
-va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top".
+Pour commencer le travail, il faut revenir à la structure corrigée du ligand (voir la page 11). Il y a une charge positive sur NH3+ et deux charges négatives des groupes COO- et PO3H-, d'où la charge totale de la molécule -1. Connectez-vous au site LigParGen et sélectionnez le fichier avec cette structure dans le champ d'entrée. Puis, spécifiez la charge de la molécule (-1). Cliquez sur "Submit Molecule" et attendez la fin du calcul.
+
+![cf.](image-3.png)
+
+ici la charge totale de la molécule est de 0 (https://www.rcsb.org/ligand/TCI)
+
+Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top".
 Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez ces fichiers. Le fichier
 "gro" contient les coordonnées atomiques de la molécule en format Gromacs. Notez bien que la
 deuxième ligne de ce fichier montre le nombre d'atomes dans la molécule. Le fichier "itp" contient la
