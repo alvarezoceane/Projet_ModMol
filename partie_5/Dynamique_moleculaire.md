@@ -106,6 +106,13 @@ Pour commencer le travail, il faut revenir à la structure corrigée du ligand (
 
 ici la charge totale de la molécule est de 0 (https://www.rcsb.org/ligand/TCI)
 
+on peut faire avec le format SMILE :
+
+CCCCCC1=CC(=C2[C@@H]3C=C(C)CC[C@H]3C(C)(C)OC2=C1)O
+
+mais pas idéal
+
+
 Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top".
 Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez ces fichiers. Le fichier
 "gro" contient les coordonnées atomiques de la molécule en format Gromacs. Notez bien que la
