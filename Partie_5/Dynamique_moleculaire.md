@@ -129,3 +129,257 @@ Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez 
 Nous sommes maintenant prêts à travailler avec le logiciel Gromacs. Les commandes commencent toujours par "gmx", suivi par le nom de l'opération à réaliser, et par les options. Elles seront détaillées ci-dessous.
 
 *NOTE* : dans les versions plus récentes de Gromacs c'est le programme "gmx_mpi" qui remplace "gmx". Mais la description des options ci-dessous reste intacte.
+
+
+```bash
+$gmx pdb2gmx -f protein.pdb -o protein_proc.gro -p topol.top -ignh -ss
+                     :-) GROMACS - gmx pdb2gmx, 2026.1 (-:
+
+Executable:   /home/holmiere/gmx_install/bin/gmx
+Data prefix:  /home/holmiere/gmx_install
+Working dir:  /home/holmiere/Desktop/M/Semestre_2/modmol
+Command line:
+  gmx pdb2gmx -f protein.pdb -o protein_proc.gro -p topol.top -ignh -ss
+
+Note that more recent versions of the CHARMM force field may be downloaded from
+http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs.
+
+Select the Force Field:
+
+From '/home/holmiere/gmx_install/share/gromacs/top':
+
+ 1: AMBER03 protein, nucleic AMBER94 (Duan et al., J. Comp. Chem. 24, 1999-2012, 2003)
+
+ 2: AMBER14SB protein (Maier, J. A. et al. JCTC 11, 3696–3713, 2015 / Miletic, V. et al. ChemRxiv, 2026)
+
+ 3: AMBER19SB protein (Tian, C. et al. JCTC 16, 528–552, 2020 / Miletic, V. et al. ChemRxiv, 2026)
+
+ 4: AMBER94 force field (Cornell et al., JACS 117, 5179-5197, 1995)
+
+ 5: AMBER96 protein, nucleic AMBER94 (Kollman et al., Acc. Chem. Res. 29, 461-469, 1996)
+
+ 6: AMBER99 protein, nucleic AMBER94 (Wang et al., J. Comp. Chem. 21, 1049-1074, 2000)
+
+ 7: AMBER99SB protein, nucleic AMBER94 (Hornak et al., Proteins 65, 712-725, 2006)
+
+ 8: AMBER99SB-ILDN protein, nucleic AMBER94 (Lindorff-Larsen et al., Proteins 78, 1950-58, 2010)
+
+ 9: AMBERGS force field (Garcia & Sanbonmatsu, PNAS 99, 2782-2787, 2002)
+
+10: CHARMM27 all-atom force field (CHARM22 plus CMAP for proteins)
+
+11: GROMOS96 43a1 force field
+
+12: GROMOS96 43a2 force field (improved alkane dihedrals)
+
+13: GROMOS96 45a3 force field (Schuler JCC 2001 22 1205)
+
+14: GROMOS96 53a5 force field (JCC 2004 vol 25 pag 1656)
+
+15: GROMOS96 53a6 force field (JCC 2004 vol 25 pag 1656)
+
+16: GROMOS96 54a7 force field (Eur. Biophys. J. (2011), 40,, 843-856, DOI: 10.1007/s00249-011-0700-9)
+
+17: OPLS-AA/L all-atom force field (2001 aminoacid dihedrals)
+
+$17
+
+Using the Oplsaa force field in directory oplsaa.ff
+Opening force field file /home/holmiere/gmx_install/share/gromacs/top/oplsaa.ff/watermodels.dat
+
+Select the Water Model:
+
+ 1: TIP4P  TIP 4-point, recommended
+
+ 2: TIP4PEW TIP 4-point with Ewald
+
+ 3: TIP3P  TIP 3-point
+
+ 4: TIP5P  TIP 5-point (see https://gitlab.com/gromacs/gromacs/-/issues/1348 for issues)
+
+ 5: TIP5P  TIP 5-point improved for Ewald sums
+
+ 6: SPC    simple point charge
+
+ 7: SPC/E  extended simple point charge
+
+ 8: None
+
+$3
+
+going to rename oplsaa.ff/aminoacids.r2b
+Opening force field file /home/holmiere/gmx_install/share/gromacs/top/oplsaa.ff/aminoacids.r2b
+Reading protein.pdb...
+Read '', 3302 atoms
+
+Analyzing pdb file
+Splitting chemical chains based on TER records or chain id changing.
+
+There are 2 chains and 0 blocks of water and 434 residues with 3302 atoms
+
+  chain  #res #atoms
+
+  1 'L'   215   1644  
+
+  2 'H'   219   1658  
+
+there were 0 atoms with zero occupancy and 48 atoms with          occupancy unequal to one (out of 3302 atoms). Check your pdb file.
+there were 0 atoms with zero occupancy and 48 atoms with          occupancy unequal to one (out of 3302 atoms). Check your pdb file.
+Opening force field file /home/holmiere/gmx_install/share/gromacs/top/oplsaa.ff/atomtypes.atp
+
+Reading residue database... (Oplsaa)
+Opening force field file /home/holmiere/gmx_install/share/gromacs/top/oplsaa.ff/aminoacids.rtp
+
+Preserving residues names by default
+Opening force field file /home/holmiere/gmx_install/share/gromacs/top/oplsaa.ff/aminoacids.hdb
+Opening force field file /home/holmiere/gmx_install/share/gromacs/top/oplsaa.ff/aminoacids.n.tdb
+Opening force field file /home/holmiere/gmx_install/share/gromacs/top/oplsaa.ff/aminoacids.c.tdb
+
+Processing chain 1 'L' (1644 atoms, 215 residues)
+Analysing hydrogen-bonding network for automated assignment of histidine
+ protonation. 341 donors and 340 acceptors were found.
+There are 562 hydrogen bonds
+Will use HISE for residue 35
+Will use HISD for residue 190
+Will use HISE for residue 199
+
+Identified residue ASP1 as a starting terminus.
+
+Identified residue CYS215 as a ending terminus.
+9 out of 9 lines of specbond.dat converted successfully
+Special Atom Distance matrix:
+                   MET11   CYS23   HIS35   MET79   CYS89  CYS135  MET176
+                    SD81   SG163  NE2250   SD581   SG662   SG984  SD1328
+   CYS23   SG163   1.424
+   HIS35  NE2250   2.272   1.135
+   MET79   SD581   0.785   1.850   2.363
+   CYS89   SG662   1.401   0.205   1.107   1.777
+  CYS135   SG984   3.147   3.960   4.624   3.073   3.815
+  MET176  SD1328   2.385   3.143   3.861   2.407   3.004   0.830
+  HIS190 NE21446   4.624   5.143   5.854   4.739   5.007   1.874   2.336
+  CYS195  SG1485   3.282   4.107   4.797   3.233   3.967   0.206   0.965
+  HIS199 NE21516   2.063   3.228   4.014   2.021   3.128   1.412   1.058
+  CYS215  SG1643   5.332   6.110   6.628   5.125   5.947   2.238   3.051
+                  HIS190  CYS195  HIS199
+                 NE21446  SG1485 NE21516
+  CYS195  SG1485   1.736
+  HIS199 NE21516   3.083   1.492
+  CYS215  SG1643   2.178   2.152   3.473
+Link CYS-23 SG-163 and CYS-89 SG-662 (y/n) ?y
+Link CYS-135 SG-984 and CYS-195 SG-1485 (y/n) ?y
+Start terminus ASP-1: NH3+
+End terminus CYS-215: COO-
+
+Checking for duplicate atoms....
+
+Now there are 1638 atoms. Deleted 6 duplicates.
+
+Generating any missing hydrogen atoms and/or adding termini.
+
+Now there are 215 residues with 3217 atoms
+Chain time...
+
+Making bonds...
+
+Number of bonds was 3255, now 3255
+
+Generating angles, dihedrals and pairs...
+Before cleaning: 8542 pairs
+Before cleaning: 8627 dihedrals
+
+Making cmap torsions...
+
+There are 8627 dihedrals,  643 impropers, 5859 angles
+          8482 pairs,     3255 bonds and     0 virtual sites
+
+Total mass 23320.936 a.m.u.
+
+Total charge -1.000 e
+
+Writing topology
+
+Processing chain 2 'H' (1658 atoms, 219 residues)
+Analysing hydrogen-bonding network for automated assignment of histidine
+ protonation. 344 donors and 323 acceptors were found.
+There are 554 hydrogen bonds
+Will use HISE for residue 168
+Will use HISH for residue 203
+
+Identified residue GLU1 as a starting terminus.
+
+Identified residue CYS219 as a ending terminus.
+9 out of 9 lines of specbond.dat converted successfully
+Special Atom Distance matrix:
+                   CYS22   MET34   MET82   MET92   CYS95  MET139  CYS144
+                   SG149   SD251   SD657   SD731   SG762  SD1062  SG1095
+   MET34   SD251   0.665
+   MET82   SD657   1.315   1.724
+   MET92   SD731   1.220   1.710   1.161
+   CYS95   SG762   0.203   0.563   1.288   1.193
+  MET139  SD1062   4.404   4.839   4.487   3.438   4.422
+  CYS144  SG1095   3.639   4.224   3.359   2.614   3.693   1.804
+  HIS168 NE21276   3.513   3.926   3.501   2.457   3.502   1.108   1.549
+  CYS199  SG1507   3.504   4.098   3.252   2.515   3.566   1.902   0.204
+  HIS203 NE21537   2.525   3.149   1.925   1.612   2.586   3.141   1.582
+  CYS219  SG1657   5.866   6.434   5.442   4.774   5.907   2.548   2.246
+                  HIS168  CYS199  HIS203
+                 NE21276  SG1507 NE21537
+  CYS199  SG1507   1.623
+  HIS203 NE21537   2.405   1.470
+  CYS219  SG1657   2.999   2.409   3.615
+Link CYS-22 SG-149 and CYS-95 SG-762 (y/n) ?y
+Link CYS-144 SG-1095 and CYS-199 SG-1507 (y/n) ?y
+Start terminus GLU-1: NH3+
+End terminus CYS-219: COO-
+
+Checking for duplicate atoms....
+
+Now there are 1640 atoms. Deleted 18 duplicates.
+
+Generating any missing hydrogen atoms and/or adding termini.
+
+Now there are 219 residues with 3270 atoms
+Chain time...
+
+Making bonds...
+
+Number of bonds was 3311, now 3311
+
+Generating angles, dihedrals and pairs...
+Before cleaning: 8696 pairs
+Before cleaning: 8801 dihedrals
+
+Making cmap torsions...
+
+There are 8801 dihedrals,  637 impropers, 5985 angles
+          8639 pairs,     3311 bonds and     0 virtual sites
+
+Total mass 23352.606 a.m.u.
+
+Total charge 6.000 e
+
+Writing topology
+
+Including chain 1 in system: 3217 atoms 215 residues
+
+Including chain 2 in system: 3270 atoms 219 residues
+
+Now there are 6487 atoms and 434 residues
+
+Total mass in system 46673.542 a.m.u.
+
+Total charge in system 5.000 e
+
+Writing coordinate file...
+
+		--------- PLEASE NOTE ------------
+
+You have successfully generated a topology from: protein.pdb.
+
+The Oplsaa force field and the tip3p water model are used.
+
+		--------- ETON ESAELP ------------
+
+GROMACS reminds you: "It's Unacceptable That Chocolate Makes You Fat" (MI 3)
+
+```
