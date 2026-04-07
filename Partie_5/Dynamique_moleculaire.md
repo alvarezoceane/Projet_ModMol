@@ -114,11 +114,11 @@ mais pas idéal
 
 Pour obtenir le bon bon fichier de structure PDB compatible avec LigParGen :
 
-1- ajout des hydrogènes dans la srtucture du ligand (indispensable): 
+1. ajout des hydrogènes dans la srtucture du ligand (indispensable): 
     ```
     obabel ligand.pdb -O ligand_h.pdb -h
     ```
-2- ouverture de ligand_h.pdb sur VMD et enregistrement d'un nouveau fichier PDB depuis VMD -> ligand_vmd.pdb ; il aura la structure compatible avec LigParGen
+2. ouverture de ligand_h.pdb sur VMD et enregistrement d'un nouveau fichier PDB depuis VMD -> ligand_vmd.pdb ; il aura la structure compatible avec LigParGen
 
 Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top" (à retrouver dans results_vdm_ligpargen/).
 
@@ -129,6 +129,17 @@ Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez 
 Nous sommes maintenant prêts à travailler avec le logiciel Gromacs. Les commandes commencent toujours par "gmx", suivi par le nom de l'opération à réaliser, et par les options. Elles seront détaillées ci-dessous.
 
 *NOTE* : dans les versions plus récentes de Gromacs c'est le programme "gmx_mpi" qui remplace "gmx". Mais la description des options ci-dessous reste intacte.
+
+En premier temps nous allons générer les fichiers qui concernent la protéine. Tapez la commande suivante :
+
+Les options suivantes sont utilisées :
+- "-f" (file) sélectionne le fichier du récepteur
+- "-o" (output) spécifie le nom du fichier de sortie et son format (gro, pdb...)
+- "-p" (parameters) donne le nom du fichier de topologie qui sera créé
+- "-ignh" (ignore H) dit au programme d'ignorer les protons (ils seront insérés ultérieurement)
+- "-ss" (disulfide bonds) évoque le mode interactif pour la création des ponts disulfures
+
+Le programme requiert l'interaction de l'utilisateur. Il demande le choix du champ de force (sélectionnez OPLS-AA pour LigParGen, CHARMM pour SwissParam), le modèle de l'eau (choisissez TIP3P), puis il demande s'il faut lier les deux Cystéines : #206 et #261. Répondez "y(es)".
 
 
 ```bash
@@ -383,3 +394,218 @@ The Oplsaa force field and the tip3p water model are used.
 GROMACS reminds you: "It's Unacceptable That Chocolate Makes You Fat" (MI 3)
 
 ```
+
+Lisez attentivement toute l'information donnée par le programme. Il sait détecter les erreurs ou les problèmes que nous n'avons pas encore vus. Par exemple, si le résidu Ser164 est toujours présent en
+deux formes (A et B), Gromacs va nous donner une alerte.
+
+
+Vers la fin de la sortie vous trouverez l'information suivante :
+
+```bash
+Total mass 46673.542 a.m.u.
+Total charge 5.000 e
+```
+
+Le poids moléculaire est donc 46.7 kD et la charge totale est +5.
+
+Pour créer le complexe récepteur/ligand il faut combiner manuellement les fichiers de ces deux molécules. C'est la plus grande faiblesse de Gromacs, puisqu'il est facile de se tromper. Faites attention à tous les détails des opérations à suivre.
+
+1. ajouter le fichier "gro" du ligand à la fin du fichier "prot.gro". Ouvrez le fichier du récepteur dans un éditeur de texte (par exemple gedit) et allez à la dernière ligne.
+Apercevez qu'elle représente la taille du système en nanomètres (1 nm = 10 Å). Insérez les coordonnées du ligand (dans le fichier "AT1.gro") avant cette dernière ligne.
+
+**ATTENTION** : on parle bien de l'insertion des **coordonnées** du ligand, et pas d'autre chose. Quand vous examinez le fichier "gro" du ligand, la première ligne contient le texte de la description, la deuxième le nombre d'atomes, et la dernière la taille de la molécule en nm. Donc, il faut insérer le contenu de
+ce fichier du ligand sans ces trois lignes. Ne laissez aucune ligne vide entre les deux molécules.
+
+**NOTE** : vérifiez si les coordonnées atomiques du ligand sont alignées correctement (le programme les lit d'après un format spécifique ; un déplacement d'une colonne peut être fatale !).
+
+Pour finir, revenez au début de ce fichier. La deuxième ligne montre le nombre d'atomes du récepteur sans ligand. Il faut mettre à jour ce nombre, en le remplaçant par la somme de ce nombre et du nombre d'atomes du ligand (6487 + 56 = 6543).
+
+Ouvrez le fichier "prot.top" pour édition. En haut du fichier vous verrez la définition du champ de force (oplsaa pour LigParGen, charmm pour SwissParam) :
+
+```
+; Include forcefield parameters
+#include "oplsaa.ff/forcefield.itp"
+```
+
+Juste après la ligne "#include..." ajoutez une autre instruction "include", cette fois pour le ligand :
+
+```
+#include "AT1.itp"
+```
+
+(si besoin, adapter le nom du fichier "itp" au nom que vous utilisez). Finalement, à la fin de ce fichier ajoutez l'information sur la présence d'une molécule de ligand dans le système :
+
+```
+[ molecules ]
+; Compound #mols
+Protein_chain_A 1
+AT1             1
+```
+
+Notez bien que le nom du ligand (ici "AT1") doit correspondre au nom qui figure dans le fichier "itp" du ligand. Evitez d'ajouter les lignes vides à la fin.
+
+L'étape suivante, c'est la création d'une boite périodique au centre de laquelle on va placer le complexe :
+
+```bash
+$gmx editconf -f prot.gro -bt cubic -o box.gro -c -d 1.0
+```
+
+Les options de cette commande sont les suivantes :
+- "-f" (file) sélectionne le fichier du complexe (gro, pdb...)
+- "-bt" (box type) spécifie le type de la boite à créer (voir le manuel pour les détails)
+- "-o" (output) spécifie le nom du fichier de sortie et son format (gro, pdb...)
+- "-c" (center) placer le système au centre de la boite
+- "-d" (distance) spécifie la distance (en nm) de séparation entre les parois de la boite et le système
+
+A l'issue de cette commande le programme nous informe sur la taille et le volume de la boite périodique créée. Maintenant nous pouvons ajouter du solvant dans la boite :
+
+```bash
+$gmx solvate -cp box.gro -cs -p prot.top -o boxwat.gro
+```
+
+Les options de cette commande sont les suivantes :
+- "-cp" (configuration of protein) sélectionne le fichier de la boite avec le complexe (gro, pdb...)
+- "-cs" (configuration of solvent) le type de l'eau (TIP3P, déjà défini à la création de prot.top)
+- "-p" (parameters) spécifie le nom du fichier de topologie su système
+- "-o" (output) spécifie le nom du fichier de sortie et son format (gro, pdb...)
+
+Notez bien que le programme a ajouté les molécules du solvant au fichier "prot.top". A la fin de ce fichier le résumé du contenu est maintenant comme suit :
+
+```bash
+[ molecules ]
+; Compound      #mols
+Protein_chain_A   1
+AT1               1
+SOL 18119 ; ce nombre peut être différent chez vous !
+```
+
+La version précédente de ce fichier n'a pas été écrasée, elle a été sauvegardée comme #prot.top.1#. On peut donc revenir à une version précédente en cas d'une erreur de manip.
+
+
+Notez bien que dans cet enchaînement des commandes, les fichiers de sortie d'une commande sont
+utilisés comme entrée de la commande suivante. Il faut donc s'assurer que les noms de ces fichiers
+concordent.
+
+Le système créé n'est pas forcément optimal en ce qui concerne le placement des atomes. La structure cristallographique du récepteur peut être soumise à certaines contraintes, l'ajout du solvant peut engendrer le chevauchement des atomes, donc en général il est souhaitable de relaxer la structure avant de procéder. Pour cette raison, l'étape suivante sera la préparation du système à la minimisation d'énergie. Il nous faut alors utiliser "grompp" (gromacs preprocessor), qui sert d'habitude pour générer l'entrée pour le "moteur" de la dynamique moléculaire (mdrun). Il génère
+un fichier binaire avec l'extension "tpr" qui contient tous les paramètres du système :
+
+```bash
+$gmx grompp -f em.mdp -c boxwat.gro -p prot.top -o boxwat.tpr
+```
+
+Les options sont évidentes. Le fichier d'entrée, em.mdp, représente le protocole de la minimisation d'énergie, qui contient les lignes suivantes :
+
+```bash
+define = -DFLEX_SPC ; Use Ferguson’s Flexible water model
+constraints = none
+integrator = steep
+dt = 0.002 ; ps !
+nsteps = 500
+nstlist = 10
+ns_type = grid
+rlist = 1.1
+coulombtype = PME ; Use particle-mesh ewald
+rcoulomb = 1.1
+rvdw = 1.1
+fourierspacing = 0.12
+fourier_nx = 0
+fourier_ny = 0
+fourier_nz = 0
+pme_order = 4
+ewald_rtol = 1e-5
+cutoff-scheme = Verlet
+;
+; Energy minimizing stuff
+;
+emtol = 1000.0
+emstep = 0.01
+```
+
+Sans rentrer dans les détails, le protocole utilise l'algorithme de minimisation de la plus grande pente (integrator = steep) et exécutera 500 pas (nsteps) où le pas initial est de 0.01 nm (emstep). Les critères de convergence ne sont pas très serrés : il suffit que la force maximale soit moins grande que 1000
+kJ/mol/nm (emtol).
+
+
+Quand on examine la sortie de cette commande on réalise qu'elle n'a pas abouti. Vers la fin il y a un message d'erreur :
+
+```bash
+Fatal error:
+Too many warnings (1).
+If you are sure all warnings are harmless, use the -maxwarn option.
+```
+
+En effet, plus haut dans le texte de sortie on trouve les messages suivants :
+
+```bash
+NOTE 1 [file prot.top, line 38121]:
+System has non-zero total charge: 3.000000
+Total charge should normally be an integer. See http://www.gromacs.org/Documentation/Floating_Point_Arithmetic for discussion on how close it should be to an integer.
+
+WARNING 1 [file prot.top, line 38121]:
+You are using Ewald electrostatics in a system with net charge. This can lead to severe artifacts, such as ions moving into regions with low dielectric, due to the uniform background charge. We suggest to neutralize your system with counter ions, possibly in combination with a physiological salt concentration.
+```
+
+Il faut dire que si le système est neutre, alors il n'y a pas de problème et le programme génère le fichier "tpr" sans se plaindre. Mais ce n'est pas le cas ici. Souvenez-vous qu'au début, au moment du traitement du récepteur, le programme nous a dit que la charge totale de la protéine est +4. Depuis, on ne s'est pas occupé de la charge, et pourtant on sait que le ligand porte, lui aussi, une charge, qui est -1. Par conséquent, la charge totale du complexe doit être +3. La "NOTE 1" ci-dessus nous en informe, donc tout est correct.
+
+
+Par contre, c'est le "WARNING 1" qui est à l'origine de l'erreur fatale de la dernière commande. La charge du système doit être neutralisée avant de lancer la simulation de la dynamique moléculaire, pour des raisons explicitées ci-dessus. Par conséquent, nous allons ajouter au système le nombre correspondant des ions (soit Na+ soit Cl-), qui vont garantir la neutralité du système dans la boite périodique.
+
+
+Pour ajouter des ions il nous faut quand même le fichier "tpr" d'entrée et il n'a pas été généré à cause de l'erreur fatale. Donc, on va utiliser l'option "maxwarn" pour contourner les contraintes du programme et obtenir le fichier désiré :
+
+```bash
+$gmx grompp -f em.mdp -c boxwat.gro -p prot.top -o boxwat.tpr –maxwarn 1
+```
+
+Cette fois le lancement se termine sans erreurs, et vers la fin nous voyons l'information suivante :
+
+```bash
+There was 1 note
+There was 1 warning
+```
+
+ce qui est vrai, mais maintenant nous avons généré le fichier boxwat.tpr.
+
+Pour neutraliser le système, tapez la commande :
+
+```bash
+$gmx genion -s boxwat.tpr -o boxwat0.gro -nname CL -nn 3
+```
+
+
+Les options :
+- "-s" (system) spécifie le nom du fichier du système à neutraliser
+- "-o" (output) le nom du fichier de sortie
+- "-nname" (negative name) le nom d'ion négatif à utiliser
+- "-nn" (negative number) le nombre d'ions négatifs à utiliser
+
+Les ions peuvent être négatifs (n), comme dans notre exemple, ou positifs (p). Leur noms et nombres sont données par les options "-nname CL", "-pname NA", "-nn X" et "-np Y".
+
+Le programme demande de choisir le groupe des atomes auquel les ions seront ajoutés. Sélectionnez le groupe SOL.
+
+Il faut mettre à jour le fichier "prot.top". Ouvrez-le dans un éditeur et allez à la fin. Ajoutez les ions et leur nombre, et aussi actualisez le nombre de molécules de l'eau (chaque ion remplace une molécule d'eau, donc il faut soustraire le nombre d'ions du nombre de molécules SOL). Comme ça :
+
+```bash
+[ molecules ]
+; Compound    #mols
+Protein_chain_A 1
+AT1             1
+SOL         18116
+CL              3
+```
+
+
+Nous sommes prêts à faire la minimisation du système :
+
+```bash
+$gmx grompp -f em.mdp -c boxwat0.gro -p prot.top -o sys_em.tpr
+$gmx mdrun -s sys_em.tpr -o sys_em.trr -c sys_min.gro -g em.log -e em.edr
+```
+
+***ATTENTION*** : avant de lancer la deuxième de ces commandes, lisez la NOTE ci-dessous. Elle donne les options additionnelles de "mdrun", qui peuvent être très utiles !
+
+La première ligne génère le fichier binaire "sys_em.tpr" qui contient tous les paramètres pour "mdrun". Les options devraient être déjà claires. La deuxième ligne utilise ce fichier pour produire le fichier de sortie "sys_em.trr", qui contient les images du système en cours de la minimisation. La structure optimale du système sera dans le fichier "sys_min.gro". Le fichier de log peut être obtenu grâce à l'option "-g". L'option "-e" permet de sauvegarder les résultats du calcul d'énergie du système pour chaque itération du calcul. Le contenu de ce fichier de sortie (ici "em.edr") peut être visualisé après la conversion vers une forme textuelle (voir le paragraphe sur l'analyse de résultats).
+
+**NOTE** : Le lancement de "mdrun" peut être chronophage, en fonction de la puissance de la machine. Ce n'est pas critique pour la minimisation, mais c'est certainement le cas pour la simulation de la dynamique moléculaire. Ce qui veut dire que le terminal sera occupé par cette tâche et on ne pourra pas faire autre chose. Pour y remédier ajoutez à la fin de la ligne de commande "&> out.log &", ce qui met l'exécution du programme en arrière-plan (&) et redirige la sortie (&>) vers le fichier out.log. (c'est la syntaxe valide pour le shell bash). Le terminal sera libre. Vous pourrez suivre le progrès de la minimisation en tapant la commande "tail –f em.log". Et encore une chose : on peut choisir le nombre de processeurs pour exécuter cette tâche en ajoutant les options suivantes : "-nb cpu" pour faire le calcul sur les CPU, "-nt X" pour faire le calcul sur X cœurs, et "-pin on" pour attacher les
+processus aux cœurs sélectionnés. Et si vous avez une ou plusieurs cartes graphiques GPU, remplacez l'option "-nb cpu" par "-nb gpu" et "-gpu_id 'X,Y' " pour exécuter la tâche sur les cartes GPU avec les identificateurs X et Y.
+
+Après la minimisation, on peut examiner la sortie du programme. Vers la fin on voit :
