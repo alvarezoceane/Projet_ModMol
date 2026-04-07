@@ -430,19 +430,20 @@ Ouvrez le fichier "prot.top" pour édition. En haut du fichier vous verrez la d�
 Juste après la ligne "#include..." ajoutez une autre instruction "include", cette fois pour le ligand :
 
 ```
-#include "AT1.itp"
+#include "ligand.itp"
 ```
 
 (si besoin, adapter le nom du fichier "itp" au nom que vous utilisez). Finalement, à la fin de ce fichier ajoutez l'information sur la présence d'une molécule de ligand dans le système :
 
 ```
 [ molecules ]
-; Compound #mols
-Protein_chain_A 1
-AT1             1
+; Compound        #mols
+Protein_chain_L     1
+Protein_chain_H     1
+TCI                 1
 ```
 
-Notez bien que le nom du ligand (ici "AT1") doit correspondre au nom qui figure dans le fichier "itp" du ligand. Evitez d'ajouter les lignes vides à la fin.
+Notez bien que le nom du ligand (ici "AT1") doit correspondre au nom qui figure dans le fichier "itp" du ligand. **Evitez d'ajouter les lignes vides à la fin**.
 
 L'étape suivante, c'est la création d'une boite périodique au centre de laquelle on va placer le complexe :
 
@@ -457,10 +458,36 @@ Les options de cette commande sont les suivantes :
 - "-c" (center) placer le système au centre de la boite
 - "-d" (distance) spécifie la distance (en nm) de séparation entre les parois de la boite et le système
 
-A l'issue de cette commande le programme nous informe sur la taille et le volume de la boite périodique créée. Maintenant nous pouvons ajouter du solvant dans la boite :
+A l'issue de cette commande le programme nous informe sur la taille et le volume de la boite périodique créée. 
 
 ```bash
-$gmx solvate -cp box.gro -cs -p prot.top -o boxwat.gro
+Command line:
+  gmx editconf -f protein.gro -bt cubic -o box.gro -c -d 1.0
+
+Note that major changes are planned in future for editconf, to improve usability and utility.
+Read 6543 atoms
+Volume: 1104.78 nm^3, corresponds to roughly 497100 electrons
+No velocities found
+    system size :  4.963  7.017  6.725 (nm)
+    diameter    :  8.068               (nm)
+    center      :  3.491  0.079 -1.581 (nm)
+    box vectors : 12.276 12.276  7.331 (nm)
+    box angles  :  90.00  90.00  90.00 (degrees)
+    box volume  :1104.78               (nm^3)
+    shift       :  1.543  4.956  6.615 (nm)
+new center      :  5.034  5.034  5.034 (nm)
+new box vectors : 10.068 10.068 10.068 (nm)
+new box angles  :  90.00  90.00  90.00 (degrees)
+new box volume  :1020.61               (nm^3)
+
+GROMACS reminds you: "Everything He Lacks, He Makes Up In Denial" (Offspring)
+
+```
+
+Maintenant nous pouvons ajouter du solvant dans la boite :
+
+```bash
+$gmx solvate -cp box.gro -cs -p protein.top -o boxwat.gro
 ```
 
 Les options de cette commande sont les suivantes :
@@ -469,7 +496,33 @@ Les options de cette commande sont les suivantes :
 - "-p" (parameters) spécifie le nom du fichier de topologie su système
 - "-o" (output) spécifie le nom du fichier de sortie et son format (gro, pdb...)
 
-Notez bien que le programme a ajouté les molécules du solvant au fichier "prot.top". A la fin de ce fichier le résumé du contenu est maintenant comme suit :
+```bash
+Generating solvent configuration
+Will generate new solvent configuration of 6x6x6 boxes
+Solvent box contains 112359 atoms in 37453 residues
+Removed 12309 solvent atoms due to solvent-solvent overlap
+Removed 6057 solvent atoms due to solute-solvent overlap
+Sorting configuration
+Found 1 molecule type:
+    SOL (   3 atoms): 31331 residues
+Generated solvent containing 93993 atoms in 31331 residues
+Writing generated configuration to boxwat.gro
+
+Output configuration contains 100536 atoms in 31766 residues
+Volume                 :     1020.61 (nm^3)
+Density                :     1000.01 (g/l)
+Number of solvent molecules:  31331   
+
+Processing topology
+Adding line for 31331 solvent molecules with resname (SOL) to topology file (protein.top)
+
+Back Off! I just backed up protein.top to ./#protein.top.1#
+
+GROMACS reminds you: "Big Data is like teenage sex: everyone talks about it, nobody really knows how to do it, everyone thinks everyone else is doing it, so everyone claims they are doing it..." (Dan Ariely)
+```
+
+
+Notez bien que le programme a ajouté les molécules du solvant au fichier "protein.top". A la fin de ce fichier le résumé du contenu est maintenant comme suit :
 
 ```bash
 [ molecules ]
@@ -479,21 +532,18 @@ AT1               1
 SOL 18119 ; ce nombre peut être différent chez vous !
 ```
 
-La version précédente de ce fichier n'a pas été écrasée, elle a été sauvegardée comme #prot.top.1#. On peut donc revenir à une version précédente en cas d'une erreur de manip.
+La version précédente de ce fichier n'a pas été écrasée, elle a été sauvegardée comme #protein.top.1#. On peut donc revenir à une version précédente en cas d'une erreur de manip.
 
 
-Notez bien que dans cet enchaînement des commandes, les fichiers de sortie d'une commande sont
-utilisés comme entrée de la commande suivante. Il faut donc s'assurer que les noms de ces fichiers
-concordent.
+Notez bien que dans cet enchaînement des commandes, les fichiers de sortie d'une commande sont utilisés comme entrée de la commande suivante. Il faut donc s'assurer que les noms de ces fichiers concordent.
 
-Le système créé n'est pas forcément optimal en ce qui concerne le placement des atomes. La structure cristallographique du récepteur peut être soumise à certaines contraintes, l'ajout du solvant peut engendrer le chevauchement des atomes, donc en général il est souhaitable de relaxer la structure avant de procéder. Pour cette raison, l'étape suivante sera la préparation du système à la minimisation d'énergie. Il nous faut alors utiliser "grompp" (gromacs preprocessor), qui sert d'habitude pour générer l'entrée pour le "moteur" de la dynamique moléculaire (mdrun). Il génère
-un fichier binaire avec l'extension "tpr" qui contient tous les paramètres du système :
+Le système créé n'est pas forcément optimal en ce qui concerne le placement des atomes. La structure cristallographique du récepteur peut être soumise à certaines contraintes, l'ajout du solvant peut engendrer le chevauchement des atomes, donc en général il est souhaitable de relaxer la structure avant de procéder. Pour cette raison, l'étape suivante sera la préparation du système à la minimisation d'énergie. Il nous faut alors utiliser "grompp" (gromacs preprocessor), qui sert d'habitude pour générer l'entrée pour le "moteur" de la dynamique moléculaire (mdrun). Il génère un fichier binaire avec l'extension "tpr" qui contient tous les paramètres du système :
 
 ```bash
-$gmx grompp -f em.mdp -c boxwat.gro -p prot.top -o boxwat.tpr
+$gmx grompp -f em.mdp -c boxwat.gro -p protein.top -o boxwat.tpr
 ```
 
-Les options sont évidentes. Le fichier d'entrée, em.mdp, représente le protocole de la minimisation d'énergie, qui contient les lignes suivantes :
+Les options sont évidentes. Le fichier d'entrée, **em.mdp**, représente le protocole de la minimisation d'énergie, qui contient les lignes suivantes :
 
 ```bash
 define = -DFLEX_SPC ; Use Ferguson’s Flexible water model
@@ -525,58 +575,164 @@ Sans rentrer dans les détails, le protocole utilise l'algorithme de minimisatio
 kJ/mol/nm (emtol).
 
 
-Quand on examine la sortie de cette commande on réalise qu'elle n'a pas abouti. Vers la fin il y a un message d'erreur :
+Quand on examine la sortie de cette commande on réalise qu'elle n'a pas abouti. 
+
+```bash
+Command line:
+  gmx grompp -f em.mdp -c boxwat.gro -p protein.top -o boxwat.tpr
+
+Ignoring obsolete mdp entry 'ns_type'
+Setting the LD random seed to -272905747
+
+Generated 378015 of the 378015 non-bonded parameter combinations
+Generating 1-4 interactions: fudge = 0.5
+
+Generated 378015 of the 378015 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'Protein_chain_L'
+
+Excluding 3 bonded neighbours molecule type 'Protein_chain_H'
+
+Excluding 3 bonded neighbours molecule type 'TCI'
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+WARNING 1 [file protein.top, line 50]:
+  The following macros were defined in the 'define' mdp field with the -D
+  prefix, but were not used in the topology:
+      FLEX_SPC
+  If you haven't made a spelling error, either use the macro you defined,
+  or don't define the macro
+
+
+NOTE 1 [file protein.top, line 50]:
+  System has non-zero total charge: 4.999900
+  Total charge should normally be an integer. See
+  https://manual.gromacs.org/current/user-guide/floating-point.html
+  for discussion on how close it should be to an integer.
+
+
+
+
+WARNING 2 [file protein.top, line 50]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+J. S. Hub, B. L. de Groot, H. Grubmüller, G. Groenhof
+Quantifying Artifacts in Ewald Simulations of Inhomogeneous Systems with a Net
+Charge
+J. Chem. Theory Comput. (2014)
+https://doi.org/10.1021/ct400626b
+-------- -------- --- Thank You --- -------- --------
+
+Analysing residue names:
+There are:   434    Protein residues
+There are:     1      Other residues
+There are: 31331      Water residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+Number of degrees of freedom in T-Coupling group rest is 207612.00
+The integrator does not provide a ensemble temperature, there is no system ensemble temperature
+
+The largest distance between excluded atoms is 0.469 nm between atom 1951 and 2901
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 84x84x84, spacing 0.120 0.120 0.120
+
+Estimate for the relative computational load of the PME mesh part: 0.20
+
+This run will generate roughly 8 Mb of data
+
+There was 1 NOTE
+
+There were 2 WARNINGs
+
+-------------------------------------------------------
+Program:     gmx grompp, version 2026.1
+Source file: src/gromacs/gmxpreprocess/grompp.cpp (line 2917)
+```
+
+Vers la fin il y a un message d'erreur :
 
 ```bash
 Fatal error:
-Too many warnings (1).
+Too many warnings (2).
 If you are sure all warnings are harmless, use the -maxwarn option.
 ```
 
 En effet, plus haut dans le texte de sortie on trouve les messages suivants :
 
 ```bash
-NOTE 1 [file prot.top, line 38121]:
-System has non-zero total charge: 3.000000
-Total charge should normally be an integer. See http://www.gromacs.org/Documentation/Floating_Point_Arithmetic for discussion on how close it should be to an integer.
+WARNING 1 [file protein.top, line 50]:
+  The following macros were defined in the 'define' mdp field with the -D
+  prefix, but were not used in the topology:
+      FLEX_SPC
+  If you haven't made a spelling error, either use the macro you defined,
+  or don't define the macro
 
-WARNING 1 [file prot.top, line 38121]:
-You are using Ewald electrostatics in a system with net charge. This can lead to severe artifacts, such as ions moving into regions with low dielectric, due to the uniform background charge. We suggest to neutralize your system with counter ions, possibly in combination with a physiological salt concentration.
+
+NOTE 1 [file protein.top, line 50]:
+  System has non-zero total charge: 4.999900
+  Total charge should normally be an integer. See
+  https://manual.gromacs.org/current/user-guide/floating-point.html
+  for discussion on how close it should be to an integer.
+
+
+WARNING 2 [file protein.top, line 50]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
 ```
 
-Il faut dire que si le système est neutre, alors il n'y a pas de problème et le programme génère le fichier "tpr" sans se plaindre. Mais ce n'est pas le cas ici. Souvenez-vous qu'au début, au moment du traitement du récepteur, le programme nous a dit que la charge totale de la protéine est +4. Depuis, on ne s'est pas occupé de la charge, et pourtant on sait que le ligand porte, lui aussi, une charge, qui est -1. Par conséquent, la charge totale du complexe doit être +3. La "NOTE 1" ci-dessus nous en informe, donc tout est correct.
+Il faut dire que si le système est neutre, alors il n'y a pas de problème et le programme génère le fichier "tpr" sans se plaindre. Mais ce n'est pas le cas ici. Souvenez-vous qu'au début, au moment du traitement du récepteur, le programme nous a dit que la charge totale de la protéine est +5. Depuis, on ne s'est pas occupé de la charge, la cajrge du lignad est neutre donc il n'y a pas de changement de la charge totale du système lignad + récepteur. La "NOTE 1" ci-dessus nous en informe, donc tout est correct.
+
+Pour le warning 1 : dû à l'utilisation d'eau flexible (FLEX_SPC) dans fichier .mdp, mais ta topologie utilise de l'eau rigide standard.
+
+Ici je ne sais pas si il faut de l'eau flexible mais du coup j'ai dit non
+
+> Augmenter nsteps = 500 à nsteps = 5000 (augmenté pour être sûr de converger).
 
 
-Par contre, c'est le "WARNING 1" qui est à l'origine de l'erreur fatale de la dernière commande. La charge du système doit être neutralisée avant de lancer la simulation de la dynamique moléculaire, pour des raisons explicitées ci-dessus. Par conséquent, nous allons ajouter au système le nombre correspondant des ions (soit Na+ soit Cl-), qui vont garantir la neutralité du système dans la boite périodique.
+***ATTENTION*** :
+
+renuméroter les atomes dans protein.gro pour que les atomes du ligand et du récepteur soient en continu.
+
+Par contre, c'est le "WARNING 2" qui est à l'origine de l'erreur fatale de la dernière commande. La charge du système doit être neutralisée avant de lancer la simulation de la dynamique moléculaire, pour des raisons explicitées ci-dessus. Par conséquent, nous allons ajouter au système le nombre correspondant des ions (soit Na+ soit Cl-), qui vont garantir la neutralité du système dans la boite périodique.
 
 
 Pour ajouter des ions il nous faut quand même le fichier "tpr" d'entrée et il n'a pas été généré à cause de l'erreur fatale. Donc, on va utiliser l'option "maxwarn" pour contourner les contraintes du programme et obtenir le fichier désiré :
 
 ```bash
-$gmx grompp -f em.mdp -c boxwat.gro -p prot.top -o boxwat.tpr –maxwarn 1
+$gmx genion -s boxwat.tpr -p protein.top -o box_ions.gro -pname NA -nname CL -neutral -conc 0.15
 ```
-
-Cette fois le lancement se termine sans erreurs, et vers la fin nous voyons l'information suivante :
+selectionner le nombre correspondant à SOL
 
 ```bash
-There was 1 note
-There was 1 warning
+...
+Group    15 (            SOL) has 93993 elements
+Group    16 (      non-Water) has  6543 elements
+Select a group: 15
+Selected 15: 'SOL'
+Number of (3-atomic) solvent molecules: 31331
+
+Processing topology
+Replacing 189 solute molecules in topology file (protein.top)  by 92 NA and 97 CL ions.
 ```
 
-ce qui est vrai, mais maintenant nous avons généré le fichier boxwat.tpr.
-
-Pour neutraliser le système, tapez la commande :
-
-```bash
-$gmx genion -s boxwat.tpr -o boxwat0.gro -nname CL -nn 3
-```
-
+Cette fois le lancement se termine sans erreurs, nous avons généré le fichier boxwat.tpr et le système est neutralisé.
 
 Les options :
 - "-s" (system) spécifie le nom du fichier du système à neutraliser
 - "-o" (output) le nom du fichier de sortie
 - "-nname" (negative name) le nom d'ion négatif à utiliser
 - "-nn" (negative number) le nombre d'ions négatifs à utiliser
+- "-conc 0.15" : ajoute une concentration physiologique de sel (NaCl), ce qui est plus réaliste pour une protéine.
 
 Les ions peuvent être négatifs (n), comme dans notre exemple, ou positifs (p). Leur noms et nombres sont données par les options "-nname CL", "-pname NA", "-nn X" et "-np Y".
 
@@ -586,26 +742,49 @@ Il faut mettre à jour le fichier "prot.top". Ouvrez-le dans un éditeur et alle
 
 ```bash
 [ molecules ]
-; Compound    #mols
-Protein_chain_A 1
-AT1             1
-SOL         18116
-CL              3
+; Compound        #mols
+Protein_chain_L     1
+Protein_chain_H     1
+TCI                 1
+SOL         30953
+NA               92
+CL               97
 ```
 
+
+## Minimisation du système
 
 Nous sommes prêts à faire la minimisation du système :
 
 ```bash
-$gmx grompp -f em.mdp -c boxwat0.gro -p prot.top -o sys_em.tpr
-$gmx mdrun -s sys_em.tpr -o sys_em.trr -c sys_min.gro -g em.log -e em.edr
+$gmx grompp -f em.mdp -c box_ions.gro -p protein.top -o sys_em.tpr -maxwarn 2
+$gmx mdrun -s sys_em.tpr -o sys_em.trr -c sys_min.gro -g em.log -e em.edr -v
 ```
 
 ***ATTENTION*** : avant de lancer la deuxième de ces commandes, lisez la NOTE ci-dessous. Elle donne les options additionnelles de "mdrun", qui peuvent être très utiles !
 
 La première ligne génère le fichier binaire "sys_em.tpr" qui contient tous les paramètres pour "mdrun". Les options devraient être déjà claires. La deuxième ligne utilise ce fichier pour produire le fichier de sortie "sys_em.trr", qui contient les images du système en cours de la minimisation. La structure optimale du système sera dans le fichier "sys_min.gro". Le fichier de log peut être obtenu grâce à l'option "-g". L'option "-e" permet de sauvegarder les résultats du calcul d'énergie du système pour chaque itération du calcul. Le contenu de ce fichier de sortie (ici "em.edr") peut être visualisé après la conversion vers une forme textuelle (voir le paragraphe sur l'analyse de résultats).
 
-**NOTE** : Le lancement de "mdrun" peut être chronophage, en fonction de la puissance de la machine. Ce n'est pas critique pour la minimisation, mais c'est certainement le cas pour la simulation de la dynamique moléculaire. Ce qui veut dire que le terminal sera occupé par cette tâche et on ne pourra pas faire autre chose. Pour y remédier ajoutez à la fin de la ligne de commande "&> out.log &", ce qui met l'exécution du programme en arrière-plan (&) et redirige la sortie (&>) vers le fichier out.log. (c'est la syntaxe valide pour le shell bash). Le terminal sera libre. Vous pourrez suivre le progrès de la minimisation en tapant la commande "tail –f em.log". Et encore une chose : on peut choisir le nombre de processeurs pour exécuter cette tâche en ajoutant les options suivantes : "-nb cpu" pour faire le calcul sur les CPU, "-nt X" pour faire le calcul sur X cœurs, et "-pin on" pour attacher les
-processus aux cœurs sélectionnés. Et si vous avez une ou plusieurs cartes graphiques GPU, remplacez l'option "-nb cpu" par "-nb gpu" et "-gpu_id 'X,Y' " pour exécuter la tâche sur les cartes GPU avec les identificateurs X et Y.
+**NOTE** : Le lancement de "mdrun" peut être chronophage, en fonction de la puissance de la machine. Ce n'est pas critique pour la minimisation, mais c'est certainement le cas pour la simulation de la dynamique moléculaire. Ce qui veut dire que le terminal sera occupé par cette tâche et on ne pourra pas faire autre chose. Pour y remédier ajoutez à la fin de la ligne de commande "&> out.log &", ce qui met l'exécution du programme en arrière-plan (&) et redirige la sortie (&>) vers le fichier out.log. (c'est la syntaxe valide pour le shell bash). Le terminal sera libre. Vous pourrez suivre le progrès de la minimisation en tapant la commande "tail –f em.log". Et encore une chose : on peut choisir le nombre de processeurs pour exécuter cette tâche en ajoutant les options suivantes : "-nb cpu" pour faire le calcul sur les CPU, "-nt X" pour faire le calcul sur X cœurs, et "-pin on" pour attacher les processus aux cœurs sélectionnés. Et si vous avez une ou plusieurs cartes graphiques GPU, remplacez l'option "-nb cpu" par "-nb gpu" et "-gpu_id 'X,Y' " pour exécuter la tâche sur les cartes GPU avec les identificateurs X et Y.
 
 Après la minimisation, on peut examiner la sortie du programme. Vers la fin on voit :
+
+```bash
+Steepest Descents converged to Fmax < 1000 in 2031 steps
+Potential Energy  = -1.6472276e+06
+Maximum force     =  9.9867261e+02 on atom 3844
+Norm of force     =  1.1648002e+01
+```
+
+On n'a pas atteint le critère de convergence, mais à cette étape ce n'est pas très grave (on peut augmenter le nombre des itérations). Dans le fichier "em.log", on trouve proche du début :
+
+```bash
+Steepest Descents:
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Ryckaert-Bell. Per. Imp. Dih.
+    3.05383e+04    3.57659e+03    4.23524e+01    6.12984e+03    7.41441e-01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    1.28374e+04    4.72255e+04    6.69950e+05   -1.57878e+06    5.92597e+04
+      Potential Pressure (bar)
+   -7.49217e+05    5.57591e+04
+```
