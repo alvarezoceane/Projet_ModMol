@@ -112,8 +112,17 @@ CCCCCC1=CC(=C2[C@@H]3C=C(C)CC[C@H]3C(C)(C)OC2=C1)O
 
 mais pas idéal
 
+Pour obtenir le bon bon fichier de structure PDB compatible avec LigParGen :
 
-Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top".
+1- ajout des hydrogènes dans la srtucture du ligand (indispensable): 
+    ```
+    obabel ligand.pdb -O ligand_h.pdb -h
+    ```
+2- ouverture de ligand_h.pdb sur VMD et enregistrement d'un nouveau fichier PDB depuis VMD -> ligand_vmd.pdb ; il aura la structure compatible avec LigParGen
+
+Quand la tâche est finie, le programme offre un jeu de fichiers pour le téléchargement. Notre choix va se porter sur les deux fichiers qui sont créés pour Gromacs, avec les extensions "gro" et "top" (à retrouver dans results_vdm_ligpargen/).
+
+
 
 Téléchargez-les (le fichier sous le bouton TOP a l'extension "itp"). Examinez ces fichiers. Le fichier "gro" contient les coordonnées atomiques de la molécule en format Gromacs. Notez bien que la deuxième ligne de ce fichier montre le nombre d'atomes dans la molécule. Le fichier "itp" contient la topologie proprement dite. Notez bien que sous l'entête "Name" on voit le nom du ligand ("AT1") sous lequel il sera identifié par Gromacs.
 
