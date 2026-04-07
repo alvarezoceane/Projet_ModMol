@@ -788,3 +788,37 @@ Steepest Descents:
       Potential Pressure (bar)
    -7.49217e+05    5.57591e+04
 ```
+
+L'énergie initiale était -7.49217e+05, finale -1.6472276e+06, donc quand même on a gagné beaucoup !
+
+# Simulation de la Dynamique Moléculaire
+
+Le système minimisé dans le fichier "sys_min.gro" est pris comme le point de départ de la simulation de la DM. Le préprocesseur "grompp" l'utilise, ainsi que le protocole "em.mdp", pour générer le fichier "sys_em.tpr". Ensuite, "mdrun" crée la trajectoire de la dynamique moléculaire dans le fichier "sys_em.trr". Ce lancement risque de durer longtemps, donc pensez à la ***NOTE*** ci-dessus pour ajouter les options CPU/GPU à la fin de la deuxième ligne de commande :
+
+```bash
+gmx grompp -f em.mdp -c sys_min.gro -p protein.top -o sys_em_final.tpr -maxwarn 2
+gmx mdrun -s sys_em_final.tpr -o sys_em.trr -c sys_em_final.gro -g em_final.log -e em_final.edr -v
+```
+
+Le temps d'exécution dépend de la taille du système étudié, de la longueur de la trajectoire souhaitée et des ressources consacrées à la tâche. Par exemple, sur 8 cœurs Xeon Silver 4210 @2.20 GHz le programme a besoin de 26m pour calculer la trajectoire de 100 ps avec l'efficacité de 99.8% par CPU.
+
+Ceci donne la vitesse de calcul de 5.5 ns par jour. Sur 16 cœurs le programme a besoin de 14m pour la même trajectoire, ce qui donne la vitesse de calcul de 10.4 ns par jour. Sur 32 cœurs le programme fini après 13m, avec la vitesse de 11.3 ns par jour.
+
+Ces résultats sont présentés en forme graphique ci-dessous. Le gain n'est pas linéaire au-delà de 16 CPUs, parce que quand le nombre de cœurs augmente, le temps nécessaire pour la communication et synchronisation entre eux rend le calcul moins efficace. Si on utilise une carte graphique GPU, le calcul est accéléré par facteur 5-6. **Dans votre cas utilisez simplement les CPU disponibles** (on peut obtenir le nombre de cœurs en tapant la commande : "cat /proc/cpuinfo | grep processor | wc -l ").
+
+Le fichier "em.log" contient toute l'information sur le déroulement du calcul. Vers la fin on trouve le résumé pour le dernier pas :
+
+```bash
+           Step           Time
+           2030     2030.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Ryckaert-Bell. Per. Imp. Dih.
+    8.65804e+02    3.45357e+03    1.85077e+02    4.89931e+03    6.22157e-01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    7.81807e+03    4.81518e+04    2.20857e+05   -1.93990e+06    6.31437e+03
+      Potential Pressure (bar)
+   -1.64736e+06    1.83123e+04
+```
+
+Le lancement de la dynamique moléculaire pendant 100 ps a permis de se rendre compte de la vitesse de calcul, mais ça ne suffit aucunement pour vérifier la stabilité du complexe. Comme on a remarqué déjà sur la page 27, pour ça il faudrait plusieurs dizaines de ns. Vous pouvez estimer le temps nécessaire pour réaliser cette tâche. Si on veut, par exemple, avoir une trajectoire qui couvre 50 ns, il faudra alors patienter 5 jours en lançant le calcul sur la machine décrite ci-dessus. Les ordinateurs dont nous disposons sont probablement moins puissants, donc il faudra faire un compromis. Disons que dans le cadre de cet exercice nous allons générer une trajectoire de 1 ns. Si vous ajouter le signe "&" (voir la note de la page 29) à la fin de la dernière ligne de commande, vous pouvez vous déconnecter et revenir pour la séance prochaine pour examiner les résultats du calcul.
