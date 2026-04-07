@@ -1,0 +1,52 @@
+;
+;	File 'topol.top' was generated
+;	By user: holmiere (2704)
+;	On host: pc-bioinfo-7d.univ-tlse3.fr
+;	At date: Tue Apr  7 16:15:24 2026
+;
+;	This is a standalone topology file
+;
+;	Created by:
+;	                    :-) GROMACS - gmx pdb2gmx, 2026.1 (-:
+;	
+;	Executable:   /home/holmiere/gmx_install/bin/gmx
+;	Data prefix:  /home/holmiere/gmx_install
+;	Working dir:  /home/holmiere/Desktop/M/Semestre_2/modmol
+;	Command line:
+;	  gmx pdb2gmx -f protein.pdb -o protein_proc.gro -p topol.top -ignh -ss
+;	Force field was read from the standard GROMACS share directory.
+;
+
+; Include forcefield parameters
+#include "oplsaa.ff/forcefield.itp"
+#include "ligand.itp"
+
+; Include chain topologies
+#include "topol_Protein_chain_L.itp"
+#include "topol_Protein_chain_H.itp"
+
+; Include water topology
+#include "oplsaa.ff/tip3p.itp"
+
+#ifdef POSRES_WATER
+; Position restraint for each water oxygen
+[ position_restraints ]
+;  i funct       fcx        fcy        fcz
+   1    1       1000       1000       1000
+#endif
+
+; Include topology for ions
+#include "oplsaa.ff/ions.itp"
+
+[ system ]
+; Name
+Protein in water
+
+[ molecules ]
+; Compound        #mols
+Protein_chain_L     1
+Protein_chain_H     1
+TCI                 1
+SOL         31142
+NA               92
+CL               97

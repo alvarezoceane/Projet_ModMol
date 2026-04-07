@@ -1,0 +1,23 @@
+define = -DFLEX_SPC ; Use Ferguson’s Flexible water model
+constraints = none
+integrator = steep
+dt = 0.002 ; ps !
+nsteps = 5000
+nstlist = 10
+ns_type = grid
+rlist = 1.1
+coulombtype = PME ; Use particle-mesh ewald
+rcoulomb = 1.1
+rvdw = 1.1
+fourierspacing = 0.12
+fourier_nx = 0
+fourier_ny = 0
+fourier_nz = 0
+pme_order = 4
+ewald_rtol = 1e-5
+cutoff-scheme = Verlet
+;
+; Energy minimizing stuff
+;
+emtol = 1000.0
+emstep = 0.01
