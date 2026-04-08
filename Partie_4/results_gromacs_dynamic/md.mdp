@@ -1,0 +1,46 @@
+; RUN CONTROL
+integrator              = md
+dt                      = 0.002
+nsteps                  = 50000     ; 100 ps
+
+; OUTPUT CONTROL
+nstxout                 = 500
+nstvout                 = 0
+nstfout                 = 0
+nstenergy               = 500
+nstlog                  = 500
+
+; NEIGHBOR SEARCHING
+cutoff-scheme           = Verlet
+nstlist                 = 20
+rlist                   = 1.4
+vdw-type                = Cut-off
+rvdw                    = 1.4
+
+; ELECTROSTATICS
+coulombtype             = PME
+rcoulomb                = 1.4
+pme_order               = 4
+fourierspacing          = 0.16
+
+; TEMPERATURE COUPLING
+tcoupl                  = v-rescale             ; Plus stable que Berendsen
+tc-grps      = Protein  TCI  SOL  NA  CL
+tau_t        = 0.1      0.1  0.1  0.1 0.1
+ref_t        = 300      300  300  300 300
+
+; PRESSURE COUPLING
+pcoupl                  = c-rescale             ; Recommandé par GROMACS
+pcoupltype              = isotropic
+tau_p                   = 2.0
+compressibility         = 4.5e-5
+ref_p                   = 1.0
+
+; VELOCITY GENERATION
+gen_vel                 = yes
+gen_temp                = 300
+gen_seed                = 173529
+
+; BONDS CONSTRAINTS
+constraints             = h-bonds               ; Plus réaliste pour OPLS-AA
+continuation            = no
