@@ -510,11 +510,11 @@ Writing generated configuration to boxwat.gro
 
 Output configuration contains 100536 atoms in 31766 residues
 Volume                 :     1020.61 (nm^3)
-Density                :     1000.01 (g/l)
-Number of solvent molecules:  31331   
+Density                :     999.243 (g/l)
+Number of solvent molecules:  31323   
 
 Processing topology
-Adding line for 31331 solvent molecules with resname (SOL) to topology file (protein.top)
+Adding line for 31323 solvent molecules with resname (SOL) to topology file (protein.top)
 
 Back Off! I just backed up protein.top to ./#protein.top.1#
 
