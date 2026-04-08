@@ -822,3 +822,93 @@ Le fichier "em.log" contient toute l'information sur le déroulement du calcul. 
 ```
 
 Le lancement de la dynamique moléculaire pendant 100 ps a permis de se rendre compte de la vitesse de calcul, mais ça ne suffit aucunement pour vérifier la stabilité du complexe. Comme on a remarqué déjà sur la page 27, pour ça il faudrait plusieurs dizaines de ns. Vous pouvez estimer le temps nécessaire pour réaliser cette tâche. Si on veut, par exemple, avoir une trajectoire qui couvre 50 ns, il faudra alors patienter 5 jours en lançant le calcul sur la machine décrite ci-dessus. Les ordinateurs dont nous disposons sont probablement moins puissants, donc il faudra faire un compromis. Disons que dans le cadre de cet exercice nous allons générer une trajectoire de 1 ns. Si vous ajouter le signe "&" (voir la note de la page 29) à la fin de la dernière ligne de commande, vous pouvez vous déconnecter et revenir pour la séance prochaine pour examiner les résultats du calcul.
+
+
+## Analyse des résultats
+
+La première chose qu'on a envie de faire c'est de visualiser la **trajectoire**. Gromacs offre une telle option, via les mots-clés "gmx view", mais ça marche seulement si Gromacs a été compilé avec l'option "X-windows", et l'affichage est assez rudimentaire. Nous allons utiliser un autre logiciel, VMD, qui a été développé spécifiquement pour traiter les trajectoires de sources diverses.
+
+Avant tout, il faudra soumettre la trajectoire (le dernier fichier de sortie, "sys_em.trr") à un traitement qui facilite sa visualisation. Le problème fréquemment vu est la mobilité des molécules, qui diffusent rapidement et sortent par une des parois de la boite périodique. En pratique, à cause de la périodicité, quand une molécule sorte d'un côté, elle rentre du côté opposé. Mais ça conduit à un effet peu agréable, où les atomes d'une molécule peuvent être aperçus de deux côtés de la boite en même temps. Cet effet est un artefact de la visualisation et non du calcul, mais il vaut mieux s'en débarrasser. Ceci est possible grâce à la procédure de "imaging", où les atomes sont "reflétés" (comme dans un miroir) vers l'intérieur de la boite. Tapez la commande suivante :
+
+```bash
+$gmx trjconv -f sys_em.trr -s sys_em.tpr -o sys_em_nojump.trr -pbc mol -center
+```
+
+où "trjconv" signifie "trajectory conversion", et les options suivantes ont été spécifiées:
+- "-f" pour donner le nom de la trajectoire à traiter
+- "-s" pour nommer le fichier contenant la description du système
+- "-o" pour définir le nom du fichier de sortie (trajectoire modifiée)
+- "-pbc mol", pour mettre le centre de masse de molécules dans la boite périodique
+- "-center" pour centrer tout le système dans la boite
+
+Le programme demande de choisir deux groupes d'atomes sur lesquels cette commande va agir : le groupe pour centrage des molécules et le groupe pour la sortie . Sélectionnez la protéine pour le premier et tout le système pour le deuxième.
+
+
+```bash
+Note that major changes are planned in future for trjconv, to improve usability and utility.
+Will write trr: Trajectory in portable xdr format
+Reading file sys_em.tpr, VERSION 2026.1 (single precision)
+Reading file sys_em.tpr, VERSION 2026.1 (single precision)
+Select group for centering
+Group     0 (         System) has 100158 elements
+Group     1 (        Protein) has  6487 elements
+Group     2 (      Protein-H) has  3278 elements
+Group     3 (        C-alpha) has   434 elements
+Group     4 (       Backbone) has  1302 elements
+Group     5 (      MainChain) has  1738 elements
+Group     6 (   MainChain+Cb) has  2140 elements
+Group     7 (    MainChain+H) has  2151 elements
+Group     8 (      SideChain) has  4336 elements
+Group     9 (    SideChain-H) has  1540 elements
+Group    10 (    Prot-Masses) has  6487 elements
+Group    11 (    non-Protein) has 93671 elements
+Group    12 (          Other) has    56 elements
+Group    13 (            TCI) has    56 elements
+Group    14 (             NA) has    92 elements
+Group    15 (             CL) has    97 elements
+Group    16 (          Water) has 93426 elements
+Group    17 (            SOL) has 93426 elements
+Group    18 (      non-Water) has  6732 elements
+Group    19 (            Ion) has   189 elements
+Group    20 ( Water_and_ions) has 93615 elements
+Select a group: 1
+Selected 1: 'Protein'
+Select group for output
+Group     0 (         System) has 100158 elements
+Group     1 (        Protein) has  6487 elements
+Group     2 (      Protein-H) has  3278 elements
+Group     3 (        C-alpha) has   434 elements
+Group     4 (       Backbone) has  1302 elements
+Group     5 (      MainChain) has  1738 elements
+Group     6 (   MainChain+Cb) has  2140 elements
+Group     7 (    MainChain+H) has  2151 elements
+Group     8 (      SideChain) has  4336 elements
+Group     9 (    SideChain-H) has  1540 elements
+Group    10 (    Prot-Masses) has  6487 elements
+Group    11 (    non-Protein) has 93671 elements
+Group    12 (          Other) has    56 elements
+Group    13 (            TCI) has    56 elements
+Group    14 (             NA) has    92 elements
+Group    15 (             CL) has    97 elements
+Group    16 (          Water) has 93426 elements
+Group    17 (            SOL) has 93426 elements
+Group    18 (      non-Water) has  6732 elements
+Group    19 (            Ion) has   189 elements
+Group    20 ( Water_and_ions) has 93615 elements
+Select a group: 11
+Selected 11: 'non-Protein'
+trr version: GMX_trn_file (single precision)
+Last frame          0 time    1.000   
+ ->  frame      0 time    1.000      
+Last written: frame      0 time    1.000
+```
+
+La visualisation requiert deux fichiers :
+- "sys_md.gro" qui est l'image du système à la fin de la simulation de la DM (sortie de "mdrun")
+- "sys_md_nojump.trr" qui est la trajectoire convertie avec "trjconv"
+
+Lancez le programme VMD. Ouvrez le fichier vie menu "File -> New Molecule -> Browse".
+
+Sélectionnez le fichier "sys_md.gro". Notez que le programme reconnait automatiquement le type du fichier et l'écrit dans le champ à gauche du bouton "Load" (voir l'image ci-dessous à gauche).
+
+Cliquez sur "Load", mais ne fermez pas encore cette fenêtre, parce que nous allons ajouter à cette structure la trajectoire qui y est associée. Cliquez encore une fois sur "Browse", et cette fois sélectionnez le fichier "sys_md_nojump.trr". Son type est aussi reconnu (voir l'image ci-dessous à droite). Cliquez sur "Load" et observer le chargement de la trajectoire dans la fenêtre graphique.
