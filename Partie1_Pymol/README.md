@@ -1,10 +1,7 @@
- Test sur Pymol: Utilisation de pymol : 
-- On veut identifier les résidus d’acides aminés de l’anticorps qui interagissent directement avec le ligand, généralement ceux situés à moins de 6 Å du THC.
-- Serine 52 et Arginine 53 sont bien des positions de résidus dans la chaîne lourde de l’anticorps Fab qui forme la poche de liaison autour du ligand. -> Ser52H = Serine (S)Arg53H = Arginine (R)
+L’exploration du complexe 3LS4 (3LS4.pdb), a été rendue possible grâce à l'utilisation de PyMol, un outil indispensable pour l'analyse des structures moléculaires. Au-delà de la simple visualisation de la protéine et de son ligand, ce logiciel permet de décrypter l’architecture du site de liaison en mettant en par exemple les liaisons hydrogène ou encore les contacts hydrophobes.
 
-**Problème** : le ligand n'est pas visible, alors que sur le fichier du complexe oui et sur la documentation aussi. Utilisation de VMD pour visualiser le complexe et extraire le ligand. 
-   
+Via le logiciel Pymol, nous voulions identifier les résidus d’acides aminés de l’anticorps qui interagissent directement avec le ligand, généralement ceux situés à moins de 6 Å du THC. Ils sont présents dans la poche de fixation. La Sérine 52 (S) et l’Arginine 53 (R) qui sont des acides aminés d’une des poches de fixation ont donc été recherché et sélectionnés avec une distance de 6 Å du THC. Il faut savoir que notre complexe possède 2 poches et donc 2 sites potentiels de liaison du ligand à la protéine. 
+Cependant, le ligand n'est pas visible sur l’interface du logiciel Pymol, alors qu’il devrait l’être. En effet, sur le fichier pdb du complexe le ligand est présent ainsi que sur  la documentation de la base de données PDB. Il a donc fallu trouver une autre solution pour extraire notre ligand et notre protéine de ce complexe au format pdb. 
 
-**Résumé du 18/03/26**:    
 
-Pymol et VMD ont été utilisé pour cette partie, afin d'extraire la protéine et le ligand du fichier initial du complexe moléculaire (3LS4.pdb) et de les placer dans 2 fichiers différents (ligand.pdb et protein.pdb) au format pdb.
+La solution trouvée est l’utilisation de VMD (Visual Molecular Dynamics) afin de visualiser le complexe et d'extraire la protéine et le ligand du fichier initial du complexe moléculaire (3LS4.pdb) et de les placer dans 2 fichiers différents (ligand.pdb) et protein.pdb au format pdb.
