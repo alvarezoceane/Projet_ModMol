@@ -8,9 +8,14 @@
 
 # Préparation du ligand pour le *docking* 
 
-A l'aide du logiciel AutoDockTools, le fichier *ligand.pdb* obtenu avec le logiciel Pymol a pu être converti en *ligand.pdbqt*. Ce nouveau fichier contient l'information sur les liaisons de rotation possibles du ligand lors de sa fixation sur la protéine. D'après les résultats, le nombre de liaisons de rotation du ligand détecté est de 4 sur 32. 
-Par conséquent, la structure initiale du ligand sera modifiée pendant le docking pour l'adapter au mieux à celle du récepteur. 
+À l’aide du logiciel AutoDockTools, le fichier `ligand.pdb` obtenu avec PyMol a été converti en fichier `ligand.pdbqt`.
 
+Ce format contient notamment les informations nécessaires au docking, telles que :
+- les charges atomiques ;
+- les types atomiques ;
+- les liaisons rotatables du ligand.
+
+L’analyse du ligand a permis d’identifier 4 liaisons rotatables. Ces rotations pourront être explorées par AutoDock Vina pendant le docking afin de tester différentes conformations du ligand lors de son interaction avec la protéine.
 
 # Logiciels utilisés 
 
