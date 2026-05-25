@@ -56,18 +56,18 @@ Cependant, le docking flexible complet n’a pas été réalisé en raison du co
 
 # Affinité ligand–protéine
 
-La meilleure pose obtenue présente une énergie libre de liaison :
+La pose du docking ayant eu la meilleure affinité est la première avec un ΔG = −10,7 kcal/mol. 
+Cette énergie libre de Gibbs révèle que le mécanisme de fixation est exergonique. 
 
-\[
-\Delta G = -10,7 \text{ kcal/mol}
-\]
+La constante de fixation Kd a été calculée :
+- ΔG = −10,7 kcal/mol
+- Température biologique : T = 310 K
+- Constante des gaz parfaits : R = 8.314 J·mol⁻¹·K⁻¹ = 8.314 x 103· kJ·mol⁻¹·K⁻¹
 
-Cette valeur indique une interaction favorable entre le ligand et la protéine.
+*Calcul du Kd :*
 
-La constante de dissociation estimée est :
+Kd​=eR⋅TΔG​ ⇔ Kd​=e1,987⋅298,15−10700​ = e−18,06
 
-\[
-K_d \approx 1,4 \times 10^{-8} \text{ M}
-\]
+Kd​≈1,43⋅10−8 M ⇔ Kd ≈ 14,3⋅10−9 nM	
 
-ce qui suggère une forte affinité du THC pour le site de liaison prédit.
+Le résultat du Kd met en exergue une forte affinité entre le ligand et le site de fixation de la protéine.
