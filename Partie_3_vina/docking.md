@@ -1,8 +1,8 @@
 # Docking aveugle avec AutoDock Vina
 
-Un docking aveugle rigide du THC sur la protéine 3LS4 a été réalisé à l’aide du logiciel AutoDock Vina afin de prédire les sites potentiels de fixation du ligand.
+Un docking aveugle du ligand sur la protéine 3LS4 a été réalisé à l’aide du logiciel AutoDock Vina afin de prédire les sites potentiels de fixation du ligand.
 
-Aucun site actif n’étant connu au préalable, un docking aveugle a été effectué en englobant l’ensemble de la protéine dans la grille de recherche (*Grid Box*). Cette approche permet d’explorer toute la surface de la protéine mais augmente le temps de calcul.
+Aucun site actif n’étant connu au préalable, un docking aveugle a été effectué en englobant l’ensemble de la protéine dans la grille de recherche . Cette approche permet d’explorer toute la surface de la protéine mais augmente le temps de calcul.
 
 ## Préparation des fichiers
 
@@ -36,9 +36,9 @@ vina_split --input docked.pdbqt
 
 ## Visualisation des résultats
 
-Les résultats ont été visualisés avec PyMol.
+Les résultats ont été visualisés avec le logiciel PyMol.
 
-La majorité des poses obtenues se regroupent autour du site de liaison attendu du THC, ce qui indique une bonne prédiction du site de fixation par AutoDock Vina.
+La majorité des poses obtenues se regroupent autour du site de liaison attendu du ligand, ce qui indique une bonne prédiction du site de fixation par AutoDock Vina.
 
 L’augmentation de l’exhaustivité à `32` n’a pas modifié significativement les sites prédits mais a permis d’obtenir davantage de poses énergétiquement favorables.
 
